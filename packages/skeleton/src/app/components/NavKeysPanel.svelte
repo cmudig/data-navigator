@@ -139,7 +139,7 @@
         background: var(--dn-accent-soft);
         border-color: var(--dn-accent);
         padding: 0 6px;
-        border: 2px solid var(--dn-control-darker);
+        border: 2px solid var(--dn-control);
     }
 
     input {

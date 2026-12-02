@@ -200,12 +200,12 @@
 
 <style>
     .req {
-        color: #c62828;
+        color: var(--dn-danger);
         font-weight: 700;
     }
 
     [aria-invalid='true'] {
-        border-color: #c62828 !important;
+        border-color: var(--dn-danger) !important;
     }
 
     .label-builder {
@@ -258,7 +258,7 @@
     .lb-field-suggested {
         font-size: 0.7rem;
         font-family: var(--dn-font);
-        opacity: 0.85;
+        color: var(--dn-text-muted);
     }
 
     /* ── Aggregate section ── */
@@ -313,7 +313,7 @@
 
     .lb-agg-select {
         padding: 3px 6px;
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-surface);
         color: var(--dn-text);
@@ -396,7 +396,7 @@
     .lb-template-input {
         flex: 1;
         padding: calc(var(--dn-space) * 0.6) calc(var(--dn-space) * 1);
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-surface);
         color: var(--dn-text);
@@ -434,9 +434,8 @@
         z-index: 1;
         padding: calc(var(--dn-space) * 0.625) calc(var(--dn-space) * 1.25);
         border-radius: var(--dn-radius);
-        /* Light green — kept in dark mode too so text is always readable */
-        background: #f0fdf4;
-        border: 1px solid #86efac;
+        background: var(--dn-success-soft);
+        border: 1px solid var(--dn-success);
         box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.12);
         display: flex;
         flex-direction: row;
@@ -444,10 +443,7 @@
         gap: calc(var(--dn-space) * 0.75);
     }
 
-    /* Dark mode: keep the box light so dark text stays readable */
     :global(.dark) .lb-preview-box {
-        background: #f0fdf4;
-        border-color: #86efac;
         box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.35);
     }
 
@@ -456,18 +452,12 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.04em;
-        color: #166534;
-    }
-
-    /* Keep label text dark always — readable on the always-light green bg */
-    :global(.dark) .lb-preview-label {
-        color: #166534;
+        color: var(--dn-success);
     }
 
     .lb-preview-text {
         font-size: 0.9375rem;
-        /* Always dark — must be readable on the light-green background */
-        color: #14532d;
+        color: var(--dn-text);
         line-height: 1.5;
     }
 
@@ -486,7 +476,7 @@
 
     .lb-noun-input {
         padding: calc(var(--dn-space) * 0.6) calc(var(--dn-space) * 1);
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-surface);
         color: var(--dn-text);

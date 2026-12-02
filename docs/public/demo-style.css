@@ -323,7 +323,7 @@ kbd {
 }
 
 /* High contrast mode */
-@media (prefers-contrast: high) {
+@media (prefers-contrast: more) {
     button,
     input,
     select,

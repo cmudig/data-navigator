@@ -1,0 +1,197 @@
+/* Data Navigator design tokens
+ *
+ * The only place values live. Docs sites, the skeleton app, and (through var() fallbacks)
+ * the shipped inspector and text-chat styles all read these.
+ *
+ * Every block uses :where() so it has zero specificity. Order decides between modes, and
+ * any reader, extension, or consumer rule like `:root { --dn-accent: ... }` wins over them.
+ * Pairs are checked by check-contrast.mjs (`yarn theme:check`) in all four modes.
+ */
+@import '@fontsource-variable/montserrat/wght.css';
+@import '@fontsource-variable/montserrat/wght-italic.css';
+
+:where(:root) {
+    color-scheme: light;
+
+    /* Type. Root size is left to the reader; everything else is rem or em. */
+    --dn-font:
+        'Montserrat Variable', Montserrat, Verdana, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
+        Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --dn-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --dn-leading: 1.64;
+
+    /* Shape and space */
+    --dn-space: 0.5rem;
+    --dn-radius: 3px;
+    --dn-rule: 6px;
+    --dn-content-width: 50rem;
+    --dn-focus-width: 3px;
+    --dn-focus-offset: 2px;
+
+    /* Surfaces and text */
+    --dn-bg: #ffffff;
+    --dn-surface: #f8f8f8;
+    --dn-border: #dddddd; /* decorative dividers only */
+    --dn-control: #858585; /* edges of inputs, buttons, toggles: 3:1 */
+    --dn-text: #414141;
+    --dn-text-muted: #6b6b6b;
+    --dn-heading: #1e3369;
+
+    /* Brand */
+    --dn-accent: #1e3369;
+    --dn-accent-hover: #142347;
+    --dn-accent-mid: #4a5d99;
+    --dn-accent-light: #6780c0;
+    --dn-accent-soft: #e9edf6;
+    --dn-on-accent: #ffffff;
+    --dn-highlight: #d0c7ea; /* lavender highlighter behind titles, blockquote rule */
+
+    /* Links: a highlighter bar drawn with text-decoration so forced colors keeps it */
+    --dn-link: #174b3f;
+    --dn-link-underline: #4f9c89;
+
+    /* Code */
+    --dn-code: #cc3355;
+
+    /* Backing for line art drawn black on transparent. Stays light in dark mode. */
+    --dn-figure-bg: #ffffff;
+
+    /* One focus indicator for controls and chart nodes */
+    --dn-focus: #1e3369;
+    --dn-focus-halo: var(--dn-bg);
+
+    /* The same indicator over content the theme does not color (chart images, Bokeh and other
+       library charts). It does not change with the color scheme, since that content doesn't;
+       the halo keeps it visible on dark marks. */
+    --dn-focus-image: #1e3369;
+    --dn-focus-image-halo: #ffffff;
+
+    /* Editor selection (two-tone so it reads on any mark) */
+    --dn-select: #000000;
+    --dn-select-halo: #ffffff;
+
+    /* Status */
+    --dn-success: #17694f;
+    --dn-success-soft: #e6f3ee;
+    --dn-warning: #7a4d00;
+    --dn-warning-soft: #fff4d6;
+    --dn-danger: #ad0c2a;
+    --dn-danger-soft: #fbe9ec;
+
+    /* Footer */
+    --dn-footer-bg: #1e3369;
+    --dn-footer-text: #e8e8ee;
+    --dn-footer-underline: #aadbcf;
+
+    /* Charts: near-white fills, same-hue outlines at 3:1. Max five series. */
+    --dn-chart-surface: var(--dn-bg);
+    --dn-chart-text: #0b0b0b;
+    --dn-chart-muted: #52514e;
+    --dn-chart-grid: #e6e5e0;
+    --dn-chart-axis: #8a8982;
+    --dn-chart-0-fill: #f4f8fd;
+    --dn-chart-0-stroke: #2a78d6;
+    --dn-chart-1-fill: #fdf4f8;
+    --dn-chart-1-stroke: #e46293;
+    --dn-chart-2-fill: #f4fdfa;
+    --dn-chart-2-stroke: #1aa674;
+    --dn-chart-3-fill: #fffbf2;
+    --dn-chart-3-stroke: #c48500;
+    --dn-chart-4-fill: #fef6f3;
+    --dn-chart-4-stroke: #eb6834;
+    --dn-chart-grey-fill: #f5f5f5;
+    --dn-chart-grey-stroke: #767676;
+    --dn-chart-accent: #2a78d6;
+    --dn-chart-seq-0: #cde2fb;
+    --dn-chart-seq-1: #9ec5f4;
+    --dn-chart-seq-2: #3987e5;
+    --dn-chart-seq-3: #184f95;
+    --dn-chart-seq-4: #0d366b;
+}
+
+:where(:root.dark) {
+    color-scheme: dark;
+
+    --dn-bg: #15171c;
+    --dn-surface: #1c1f26;
+    --dn-border: #2f3440;
+    --dn-control: #7c8190;
+    --dn-text: #e3e3e3;
+    --dn-text-muted: #a9adb7;
+    --dn-heading: #d0c7ea;
+
+    --dn-accent: #8fa7e5;
+    --dn-accent-hover: #b3c4ef;
+    --dn-accent-mid: #8fa7e5;
+    --dn-accent-light: #6780c0;
+    --dn-accent-soft: #232b40;
+    --dn-on-accent: #15171c;
+    --dn-highlight: #4b4270;
+
+    --dn-link: #aadbcf;
+    --dn-link-underline: #4f9c89;
+
+    --dn-code: #ff8fa3;
+
+    --dn-focus: #8fa7e5;
+
+    --dn-select: #ffffff;
+    --dn-select-halo: #000000;
+
+    --dn-success: #7fd1b0;
+    --dn-success-soft: #12302a;
+    --dn-warning: #ffd479;
+    --dn-warning-soft: #33290f;
+    --dn-danger: #ff8f9f;
+    --dn-danger-soft: #3a1a20;
+
+    --dn-footer-bg: #101a38;
+
+    --dn-chart-text: #f0efec;
+    --dn-chart-muted: #c3c2b7;
+    --dn-chart-grid: #2e2e2c;
+    --dn-chart-axis: #6b6a64;
+    --dn-chart-0-fill: #134c90;
+    --dn-chart-0-stroke: #5c9cea;
+    --dn-chart-1-fill: #832044;
+    --dn-chart-1-stroke: #dc7097;
+    --dn-chart-2-fill: #116a4b;
+    --dn-chart-2-stroke: #1fc78d;
+    --dn-chart-3-fill: #a36c00;
+    --dn-chart-3-stroke: #ffcd6b;
+    --dn-chart-4-fill: #8b3918;
+    --dn-chart-4-stroke: #e48a66;
+    --dn-chart-grey-fill: #2e2e2c;
+    --dn-chart-grey-stroke: #8c8c88;
+    --dn-chart-accent: #3987e5;
+    --dn-chart-seq-0: #0d366b;
+    --dn-chart-seq-1: #104281;
+    --dn-chart-seq-2: #1c5cab;
+    --dn-chart-seq-3: #5598e7;
+    --dn-chart-seq-4: #86b6ef;
+}
+
+/* More contrast: muted text matches body text, every edge is a control edge, focus is thicker. */
+@media (prefers-contrast: more) {
+    :where(:root:not(.dark)) {
+        --dn-text: #222222;
+        --dn-text-muted: #414141;
+        --dn-border: #767676;
+        --dn-control: #555555;
+        --dn-link-underline: var(--dn-link);
+        --dn-focus-width: 4px;
+        --dn-chart-axis: #555555;
+        --dn-chart-grey-stroke: #555555;
+    }
+
+    :where(:root.dark) {
+        --dn-text: #ffffff;
+        --dn-text-muted: #e3e3e3;
+        --dn-border: #8a8f9c;
+        --dn-control: #b0b4bd;
+        --dn-link-underline: var(--dn-link);
+        --dn-focus-width: 4px;
+        --dn-chart-axis: #a3a29b;
+        --dn-chart-grey-stroke: #b0b0ab;
+    }
+}

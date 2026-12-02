@@ -391,7 +391,7 @@
     .badge-entry {
         font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
         padding: 1px 5px; border-radius: 3px;
-        background: rgba(192, 85, 85, 0.15); color: #c05555;
+        background: var(--dn-danger-soft); color: var(--dn-danger);
     }
     /* ── Shared form fields ── */
     .field-label {
@@ -402,7 +402,7 @@
     .field-label select, .field-label .text-input {
         font-family: var(--dn-font); font-size: 0.8125rem;
         padding: calc(var(--dn-space) * 0.5) calc(var(--dn-space) * 1);
-        border: 1px solid var(--dn-border); border-radius: calc(var(--dn-radius) / 2);
+        border: 1px solid var(--dn-control); border-radius: calc(var(--dn-radius) / 2);
         background: var(--dn-bg); color: var(--dn-text);
         min-height: 32px;
     }
@@ -410,7 +410,7 @@
     .number-input {
         font-family: var(--dn-font); font-size: 0.8125rem;
         padding: calc(var(--dn-space) * 0.5) calc(var(--dn-space) * 0.75);
-        border: 1px solid var(--dn-border); border-radius: calc(var(--dn-radius) / 2);
+        border: 1px solid var(--dn-control); border-radius: calc(var(--dn-radius) / 2);
         background: var(--dn-bg); color: var(--dn-text);
         min-height: 32px; width: 64px; text-align: center;
     }
@@ -448,7 +448,7 @@
     .nav-slot-badge {
         display: inline-flex; align-items: center; justify-content: center;
         width: 18px; height: 18px; border-radius: 50%;
-        background: var(--dn-accent); color: #fff;
+        background: var(--dn-accent); color: var(--dn-on-accent);
         font-size: 0.6875rem; font-weight: 700; flex-shrink: 0;
     }
     .dim-key {
@@ -458,9 +458,9 @@
     .dim-type-badge {
         font-size: 0.625rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
         padding: 1px 5px; border-radius: 3px;
-        background: var(--dn-accent-soft); color: var(--dn-accent); flex-shrink: 0;
+        background: var(--dn-highlight); color: var(--dn-heading); flex-shrink: 0;
     }
-    .dim-type-badge.numerical { background: rgba(103,128,192,0.15); color: var(--dn-accent-mid); }
+    .dim-type-badge.numerical { background: var(--dn-accent-soft); color: var(--dn-accent); }
     /* ── Options disclosure ── */
     .dim-options { border-top: 1px solid var(--dn-border); }
     .dim-options-summary {
@@ -516,13 +516,13 @@
     .nav-name-input, .nav-key-input {
         font-family: var(--dn-font); font-size: 0.75rem;
         padding: calc(var(--dn-space) * 0.5);
-        border: 1px solid var(--dn-border); border-radius: calc(var(--dn-radius) / 2);
+        border: 1px solid var(--dn-control); border-radius: calc(var(--dn-radius) / 2);
         background: var(--dn-bg); color: var(--dn-text);
         min-height: 28px; width: 100%;
     }
     .nav-key-input { font-family: var(--dn-font-mono); font-size: 0.7rem; }
     .nav-name-input:focus, .nav-key-input:focus, .number-input:focus {
-        outline: 2px solid var(--dn-accent); outline-offset: 1px;
+        outline: var(--dn-focus-width) solid var(--dn-focus); outline-offset: 1px;
     }
 
     /* ── Divisions list ── */
@@ -543,11 +543,11 @@
     .division-id-input {
         font-family: var(--dn-font-mono); font-size: 0.7rem;
         padding: calc(var(--dn-space) * 0.4) calc(var(--dn-space) * 0.6);
-        border: 1px solid var(--dn-border); border-radius: calc(var(--dn-radius) / 2);
+        border: 1px solid var(--dn-control); border-radius: calc(var(--dn-radius) / 2);
         background: var(--dn-bg); color: var(--dn-text);
         min-height: 26px; width: 100%;
     }
-    .division-id-input:focus { outline: 2px solid var(--dn-accent); outline-offset: 1px; }
+    .division-id-input:focus { outline: var(--dn-focus-width) solid var(--dn-focus); outline-offset: 1px; }
 
     /* ── Allow-more ── */
     .allow-more {

@@ -115,7 +115,7 @@ export function buildVegaSpec(c: ScaffoldConfig, data: Row[], size = 900): VegaL
         };
     };
     const encodings: Record<string, [unknown, unknown]> = {
-        bar: [{ type: 'bar', color: '#6366f1' }, bar({})],
+        bar: [{ type: 'bar', color: '#2a78d6' }, bar({})],
         'stacked-bar': [
             { type: 'bar' },
             bar(
@@ -139,7 +139,7 @@ export function buildVegaSpec(c: ScaffoldConfig, data: Row[], size = 900): VegaL
             })
         ],
         scatter: [
-            { type: 'point', color: '#6366f1', ...(mp.pointSizeField ? {} : { size: mp.pointSize ?? size }) },
+            { type: 'point', color: '#2a78d6', ...(mp.pointSizeField ? {} : { size: mp.pointSize ?? size }) },
             {
                 x: { field: x, type: 'quantitative', scale: domain(c.xDomainMin, c.xDomainMax) },
                 y: { field: y, type: 'quantitative', scale: domain(c.yDomainMin, c.yDomainMax) },

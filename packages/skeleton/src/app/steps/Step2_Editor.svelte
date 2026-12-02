@@ -100,7 +100,7 @@
 
 
     .badge.failed {
-        color: #b71c1c;
+        color: var(--dn-danger);
     }
 
     .badge {

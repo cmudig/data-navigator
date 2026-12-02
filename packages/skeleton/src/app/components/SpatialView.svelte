@@ -561,8 +561,8 @@
     }
 
     .missing {
-        fill: #c62828;
-        stroke: #fff;
+        fill: var(--dn-danger);
+        stroke: var(--dn-bg);
         pointer-events: none;
     }
 
@@ -571,7 +571,7 @@
     }
 
     .badge text {
-        fill: #fff;
+        fill: var(--dn-on-accent);
         text-anchor: middle;
         dominant-baseline: central;
         font-weight: 700;
@@ -593,7 +593,8 @@
     }
 
     .lasso {
-        fill: rgba(52, 81, 178, 0.08);
+        fill: var(--dn-accent);
+        fill-opacity: 0.08;
         stroke: var(--dn-accent);
         stroke-dasharray: 4 2;
     }

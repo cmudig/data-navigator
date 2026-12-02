@@ -1,19 +1,23 @@
-/* Data Navigator — Text Chat default styles */
+/* Data Navigator — Text Chat default styles
+ * Colors read optional --dn-* custom properties; the fallbacks are the defaults.
+ * Sizes are in rem/em so the chat follows the reader's text size.
+ */
 
 .dn-text-chat {
     display: flex;
     flex-direction: column;
-    font-family: sans-serif;
-    font-size: 14px;
+    font-family: var(--dn-font, sans-serif);
+    font-size: 0.875rem;
     line-height: 1.4;
-    max-width: 400px;
+    max-width: 25rem;
+    color: var(--dn-text, inherit);
 }
 
 .dn-text-chat-log {
     max-height: 300px;
     overflow-y: auto;
     padding: 8px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--dn-control, #ccc);
     border-bottom: none;
 }
 
@@ -22,24 +26,24 @@
 }
 
 .dn-text-chat-system {
-    color: #666;
+    color: var(--dn-text-muted, #666);
     font-style: italic;
 }
 
 .dn-text-chat-input-echo {
-    font-family: monospace;
-    color: #333;
+    font-family: var(--dn-font-mono, monospace);
+    color: var(--dn-text, #333);
 }
 
 .dn-text-chat-response {
-    color: #111;
+    color: var(--dn-text, #111);
 }
 
 .dn-text-chat-controls {
     padding: 4px 8px;
-    border: 1px solid #ccc;
+    border: 1px solid var(--dn-control, #ccc);
     border-bottom: none;
-    font-size: 12px;
+    font-size: 0.75rem;
 }
 
 .dn-text-chat-controls label {
@@ -51,37 +55,39 @@
 
 .dn-text-chat-form {
     display: flex;
-    border: 1px solid #ccc;
+    border: 1px solid var(--dn-control, #ccc);
 }
 
 .dn-text-chat-form input[type='text'] {
     flex: 1;
     padding: 6px 8px;
     border: none;
-    font-size: 14px;
+    font-size: 0.875rem;
     outline: none;
+    background: var(--dn-bg, Field);
+    color: var(--dn-text, FieldText);
 }
 
 .dn-text-chat-form input[type='text']:focus {
-    box-shadow: inset 0 0 0 2px #1e3369;
+    box-shadow: inset 0 0 0 2px var(--dn-focus, #1e3369);
 }
 
 .dn-text-chat-form button {
     padding: 6px 12px;
     border: none;
-    border-left: 1px solid #ccc;
+    border-left: 1px solid var(--dn-control, #ccc);
     cursor: pointer;
-    font-size: 14px;
+    font-size: 0.875rem;
 }
 
 .dn-text-chat-choices {
     margin: 4px 0 0;
     padding-left: 2em;
-    font-size: 13px;
+    font-size: 0.8125rem;
 }
 
 .dn-text-chat-llm-thinking {
-    color: #666;
+    color: var(--dn-text-muted, #666);
     font-style: italic;
 }
 
@@ -95,4 +101,12 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* Forced colors drop box-shadow, so the input needs a real outline there. */
+@media (forced-colors: active) {
+    .dn-text-chat-form input[type='text']:focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
 }

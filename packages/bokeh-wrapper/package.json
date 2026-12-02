@@ -50,6 +50,7 @@
         "data-navigator": ">=2.4.0"
     },
     "devDependencies": {
+        "@data-navigator/theme": "*",
         "@swc/core": "^1.3.75",
         "data-navigator": "*",
         "tsup": "^7.2.0",

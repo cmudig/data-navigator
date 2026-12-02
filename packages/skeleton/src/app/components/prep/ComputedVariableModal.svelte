@@ -433,7 +433,7 @@
     /* ── Name input ── */
     .name-input {
         padding: calc(var(--dn-space) * 0.75) calc(var(--dn-space) * 1.25);
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-bg);
         color: var(--dn-text);
@@ -444,14 +444,14 @@
     }
 
     .name-input:focus {
-        outline: 2px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 1px;
     }
 
     .error-msg {
         margin: 0;
         font-size: 0.8125rem;
-        color: #dc2626;
+        color: var(--dn-danger);
     }
 
     /* ── Formula editor ── */
@@ -503,22 +503,22 @@
     }
 
     .token-chip-op {
-        background: #fef3c7;
-        color: #92400e;
-        border-color: #fcd34d;
+        background: var(--dn-warning-soft);
+        color: var(--dn-warning);
+        border-color: var(--dn-warning);
     }
 
     .token-chip-literal_num,
     .token-chip-literal_str {
-        background: #f0fdf4;
-        color: #166534;
-        border-color: #86efac;
+        background: var(--dn-success-soft);
+        color: var(--dn-success);
+        border-color: var(--dn-success);
     }
 
     .token-chip-if_cond {
-        background: #fdf4ff;
-        color: #7c3aed;
-        border-color: #e9d5ff;
+        background: var(--dn-highlight);
+        color: var(--dn-heading);
+        border-color: var(--dn-heading);
     }
 
     .token-remove {
@@ -528,7 +528,7 @@
         cursor: pointer;
         font-size: 0.6875rem;
         color: inherit;
-        opacity: 0.6;
+        color: var(--dn-text-muted);
         min-height: 0;
         min-width: 0;
         line-height: 1;
@@ -545,21 +545,21 @@
         align-items: baseline;
         gap: calc(var(--dn-space) * 0.75);
         padding: calc(var(--dn-space) * 0.75) calc(var(--dn-space) * 1.25);
-        background: #f0fdf4;
-        border: 1px solid #86efac;
+        background: var(--dn-success-soft);
+        border: 1px solid var(--dn-success);
         border-radius: var(--dn-radius);
         font-size: 0.8125rem;
     }
 
     .preview-label {
-        color: #166534;
+        color: var(--dn-success);
         font-weight: 600;
         white-space: nowrap;
         flex-shrink: 0;
     }
 
     .preview-values {
-        color: #166534;
+        color: var(--dn-success);
         font-family: var(--dn-font-mono);
     }
 
@@ -608,7 +608,10 @@
     }
 
     .chip:disabled {
-        opacity: 0.4;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border-color: var(--dn-border);
+        border-style: dashed;
         cursor: not-allowed;
     }
 
@@ -620,54 +623,54 @@
 
     .chip-field:hover:not(:disabled) {
         background: var(--dn-accent);
-        color: #fff;
+        color: var(--dn-on-accent);
     }
 
     .chip-agg {
-        background: #ede9fe;
-        color: #6d28d9;
-        border-color: #c4b5fd;
+        background: var(--dn-highlight);
+        color: var(--dn-heading);
+        border-color: var(--dn-heading);
     }
 
     .chip-agg:hover:not(:disabled) {
-        background: #6d28d9;
-        color: #fff;
+        background: var(--dn-heading);
+        color: var(--dn-bg);
     }
 
     .chip-op {
-        background: #fef3c7;
-        color: #92400e;
-        border-color: #fcd34d;
+        background: var(--dn-warning-soft);
+        color: var(--dn-warning);
+        border-color: var(--dn-warning);
         min-width: 36px;
         text-align: center;
     }
 
     .chip-op:hover:not(:disabled) {
-        background: #f59e0b;
-        color: #fff;
-        border-color: #f59e0b;
+        background: var(--dn-warning);
+        color: var(--dn-bg);
+        border-color: var(--dn-warning);
     }
 
     .chip-if {
-        background: #fdf4ff;
-        color: #7c3aed;
-        border-color: #e9d5ff;
+        background: var(--dn-highlight);
+        color: var(--dn-heading);
+        border-color: var(--dn-heading);
     }
 
     .chip-if:hover:not(:disabled) {
-        background: #7c3aed;
-        color: #fff;
+        background: var(--dn-heading);
+        color: var(--dn-bg);
     }
 
     .chip-literal {
-        background: #f0fdf4;
-        color: #166534;
-        border-color: #86efac;
+        background: var(--dn-success-soft);
+        color: var(--dn-success);
+        border-color: var(--dn-success);
     }
 
     .chip-literal:hover:not(:disabled) {
-        background: #16a34a;
-        color: #fff;
+        background: var(--dn-success);
+        color: var(--dn-bg);
     }
 
     /* ── Inline pickers ── */
@@ -688,7 +691,7 @@
     .picker-select,
     .picker-input {
         padding: 3px 8px;
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-bg);
         color: var(--dn-text);
@@ -699,7 +702,7 @@
 
     .picker-select:focus,
     .picker-input:focus {
-        outline: 2px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 1px;
     }
 
@@ -737,8 +740,8 @@
 
     .btn-primary {
         background: var(--dn-accent);
-        color: #fff;
-        border: none;
+        color: var(--dn-on-accent);
+        border: 1px solid var(--dn-accent);
         padding: calc(var(--dn-space) * 0.75) calc(var(--dn-space) * 2);
         border-radius: var(--dn-radius);
         font-size: 0.875rem;
@@ -753,7 +756,9 @@
     }
 
     .btn-primary:disabled {
-        opacity: 0.4;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border: 1px dashed var(--dn-control);
         cursor: not-allowed;
     }
 

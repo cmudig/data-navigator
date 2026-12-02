@@ -107,7 +107,7 @@
     }
 
     .modal :global(fieldset:disabled) {
-        opacity: 0.5;
+        color: var(--dn-text-muted);
     }
 
     .modal :global(legend) {
@@ -135,7 +135,9 @@
     }
 
     .modal :global(.btn-primary:disabled) {
-        opacity: 0.45;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border: 1px dashed var(--dn-control);
         cursor: not-allowed;
     }
 </style>

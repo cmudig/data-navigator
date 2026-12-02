@@ -71,43 +71,91 @@
 
 {#if config && box && plot}
     <g class="scaffold-overlay" aria-hidden="true" pointer-events="none">
-        <rect {...box} fill="none" stroke="#6366f1" stroke-width="1" stroke-dasharray="6 3" opacity="0.5" />
-        <rect {...plot} fill="rgba(99,102,241,0.04)" stroke="#6366f1" stroke-width="1" opacity="0.7" />
+        <rect {...box} class="sc-box" />
+        <rect {...plot} class="sc-plot" />
         {#if app.error}
-            <text x={box.x + 4} y={box.y - 6} font-size="10" fill="#dc2626">Error: {app.error}</text>
+            <text x={box.x + 4} y={box.y - 6} font-size="10" class="sc-error">Error: {app.error}</text>
         {:else if !app.measure}
-            <text x={box.x + 4} y={box.y - 6} font-size="10" fill="#6366f1" opacity="0.8">Rendering…</text>
+            <text x={box.x + 4} y={box.y - 6} font-size="10" class="sc-status">Rendering…</text>
         {/if}
         {#each bonusRects as b (b.field + b.key)}
-            <rect {...b.r} fill="rgba(99,102,241,0.1)" stroke="#818cf8" stroke-width="1.5" stroke-dasharray="5 3" />
+            <rect {...b.r} class="sc-bonus" />
         {/each}
     </g>
 
     <g class="scaffold-handles" pointer-events="all">
         {#each DIRS as dir (dir)}
             {@const p = at(box, dir)}
-            <rect class="drag-handle" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} fill="#6366f1" stroke="white" stroke-width="1.5" style="cursor: {CURSOR[dir]}-resize" role="presentation" onmousedown={e => start(e, 'Resized scaffold', boxHandle(dir))} />
+            <rect class="drag-handle solid" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} style="cursor: {CURSOR[dir]}-resize" role="presentation" onmousedown={e => start(e, 'Resized scaffold', boxHandle(dir))} />
         {/each}
         {#each [['Left', 'w'], ['Top', 'n'], ['Right', 'e'], ['Bottom', 's']] as const as [side, dir] (side)}
             {@const p = at(plot, dir)}
-            <rect class="drag-handle" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} fill="white" stroke="#6366f1" stroke-width="1.5" style="cursor: {CURSOR[dir]}-resize" role="presentation" onmousedown={e => start(e, 'Adjusted padding', padHandle(side))} />
+            <rect class="drag-handle hollow" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} style="cursor: {CURSOR[dir]}-resize" role="presentation" onmousedown={e => start(e, 'Adjusted padding', padHandle(side))} />
         {/each}
         {#if rootGeo}
             {#each ['nw', 'ne', 'sw', 'se'] as const as dir (dir)}
                 {@const p = at(rootGeo, dir)}
-                <rect class="drag-handle" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} fill="#6366f1" stroke="white" stroke-width="1.5" style="cursor: {CURSOR[dir]}-resize" role="presentation" onmousedown={e => start(e, 'Resized root outline', rootHandle(dir))} />
+                <rect class="drag-handle solid" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} style="cursor: {CURSOR[dir]}-resize" role="presentation" onmousedown={e => start(e, 'Resized root outline', rootHandle(dir))} />
             {/each}
         {/if}
         {#each bonusRects as b (b.field + b.key)}
             {#each [['move', at(b.r, 'c')], ['se', at(b.r, 'se')]] as const as [mode, p] (mode)}
-                <rect class="drag-handle" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} fill="#a5b4fc" stroke="white" stroke-width="1.5" style="cursor: {mode === 'move' ? 'move' : 'nwse-resize'}" role="presentation" onmousedown={e => start(e, 'Adjusted extra outline', bonusHandle(b.field, b.key, mode))} />
+                <rect class="drag-handle bonus" x={p.x - H / 2} y={p.y - H / 2} width={H} height={H} style="cursor: {mode === 'move' ? 'move' : 'nwse-resize'}" role="presentation" onmousedown={e => start(e, 'Adjusted extra outline', bonusHandle(b.field, b.key, mode))} />
             {/each}
         {/each}
     </g>
 {/if}
 
 <style>
+    .sc-box {
+        fill: none;
+        stroke: var(--dn-accent);
+        stroke-width: 1;
+        stroke-dasharray: 6 3;
+        opacity: 0.5;
+    }
+
+    .sc-plot {
+        fill: var(--dn-accent);
+        fill-opacity: 0.04;
+        stroke: var(--dn-accent);
+        stroke-width: 1;
+        opacity: 0.7;
+    }
+
+    .sc-bonus {
+        fill: var(--dn-accent);
+        fill-opacity: 0.1;
+        stroke: var(--dn-accent-light);
+        stroke-width: 1.5;
+        stroke-dasharray: 5 3;
+    }
+
+    .sc-error {
+        fill: var(--dn-danger);
+    }
+
+    .sc-status {
+        fill: var(--dn-accent);
+    }
+
     .drag-handle {
         rx: 2px;
+        stroke-width: 1.5;
+    }
+
+    .drag-handle.solid {
+        fill: var(--dn-accent);
+        stroke: var(--dn-bg);
+    }
+
+    .drag-handle.hollow {
+        fill: var(--dn-bg);
+        stroke: var(--dn-accent);
+    }
+
+    .drag-handle.bonus {
+        fill: var(--dn-accent-light);
+        stroke: var(--dn-bg);
     }
 </style>

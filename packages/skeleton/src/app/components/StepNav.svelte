@@ -41,17 +41,13 @@
         padding: 0 calc(var(--dn-space) * 3);
     }
 
+    /* Tabs wrap onto a second row on narrow screens, at high zoom, or with large text. */
     .step-nav-inner {
         display: flex;
+        flex-wrap: wrap;
         gap: calc(var(--dn-space) * 0.5);
-        overflow-x: auto;
-        scrollbar-width: none;
         padding: calc(var(--dn-space) * 1) 0;
         /* Keyboard arrow navigation: roving tabindex pattern */
-    }
-
-    .step-nav-inner::-webkit-scrollbar {
-        display: none;
     }
 
     .step-tab {
@@ -64,8 +60,9 @@
         color: var(--dn-text-muted);
         font-size: 0.875rem;
         font-weight: 500;
-        border-radius: 20px;
+        border-radius: var(--dn-radius);
         white-space: nowrap;
+        flex-shrink: 0;
         cursor: pointer;
         min-height: 36px;
         /* override global min-height for compact tabs */
@@ -79,12 +76,12 @@
 
     .step-tab.active {
         background: var(--dn-accent);
-        color: #fff;
-        border-color: transparent;
+        color: var(--dn-on-accent);
+        border-color: var(--dn-accent);
     }
 
     .step-tab:focus-visible {
-        outline: 3px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 2px;
     }
 
@@ -92,8 +89,8 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 20px;
-        height: 20px;
+        min-width: 1.67em;
+        height: 1.67em;
         border-radius: 50%;
         font-size: 0.75rem;
         font-weight: 700;

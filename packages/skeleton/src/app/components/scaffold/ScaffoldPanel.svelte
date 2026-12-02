@@ -296,7 +296,7 @@
     }
 
     .fit-status.failed {
-        color: #b71c1c;
+        color: var(--dn-danger);
         font-weight: 600;
     }
 
@@ -344,8 +344,8 @@
     }
 
     .data-mode-badge.synthetic {
-        background: #f0fdf4;
-        color: #166534;
+        background: var(--dn-success-soft);
+        color: var(--dn-success);
     }
 
     .param-section {
@@ -400,7 +400,7 @@
         width: 68px;
         padding: 2px 4px;
         font-size: 0.8125rem;
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: 3px;
         background: var(--dn-bg);
         color: var(--dn-text);
@@ -423,7 +423,7 @@
         flex: 1;
         padding: 2px 4px;
         font-size: 0.8125rem;
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: 3px;
         background: var(--dn-bg);
         color: var(--dn-text);
@@ -434,7 +434,7 @@
         box-sizing: border-box;
         padding: calc(var(--dn-space) * 0.75);
         font-size: 0.8125rem;
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: 4px;
         background: var(--dn-bg);
         color: var(--dn-text);
@@ -614,7 +614,9 @@
         background: var(--dn-border);
     }
     .estimate-padding-btn:disabled {
-        opacity: 0.6;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border: 1px dashed var(--dn-control);
         cursor: default;
     }
 </style>

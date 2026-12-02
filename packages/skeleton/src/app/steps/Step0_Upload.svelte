@@ -396,7 +396,7 @@
         min-width: 180px;
         max-width: 300px;
         background: var(--dn-surface);
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         color: var(--dn-text);
         font-family: var(--dn-font);
@@ -407,7 +407,7 @@
     }
 
     .examples-select:focus-visible {
-        outline: 3px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 2px;
         border-color: var(--dn-accent);
     }
@@ -423,7 +423,7 @@
         align-items: center;
         justify-content: center;
         min-height: 260px;
-        border: 2px dashed var(--dn-border);
+        border: 2px dashed var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-surface);
         cursor: pointer;
@@ -437,7 +437,6 @@
     .upload-zone:focus-visible:not(.has-content) {
         border-color: var(--dn-accent-light);
         background: var(--dn-accent-soft);
-        outline: none;
     }
 
     .upload-zone.dragging {
@@ -454,7 +453,7 @@
     }
 
     .upload-zone:focus-visible {
-        outline: 3px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 2px;
     }
 

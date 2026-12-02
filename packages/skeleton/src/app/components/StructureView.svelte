@@ -117,7 +117,7 @@
         host?.querySelectorAll('circle').forEach(c => {
             const id = (c as any).__data__?.id;
             if (!id) return;
-            const [stroke, width] = sel.has(id) ? ['var(--dn-select)', '4'] : hov === id ? ['var(--dn-accent-mid)', '2.5'] : ['#fff', '1.5'];
+            const [stroke, width] = sel.has(id) ? ['var(--dn-select)', '4'] : hov === id ? ['var(--dn-accent-mid)', '2.5'] : ['var(--dn-bg)', '1.5'];
             c.setAttribute('stroke', stroke);
             c.setAttribute('stroke-width', width);
         });
@@ -651,13 +651,13 @@
         pointer-events: none;
     }
 
-    .missing { fill: #c62828; stroke: #fff; stroke-width: 1.5; pointer-events: none; }
+    .missing { fill: var(--dn-danger); stroke: var(--dn-bg); stroke-width: 1.5; pointer-events: none; }
     .badge circle { fill: var(--dn-accent); }
-    .badge text { fill: #fff; font-size: 11px; }
+    .badge text { fill: var(--dn-on-accent); font-size: 11px; }
     .ghost { fill: var(--dn-accent-soft); stroke: var(--dn-accent); stroke-dasharray: 3 2; pointer-events: none; }
     .draft, .pen { stroke: var(--dn-accent); fill: none; stroke-width: 2; pointer-events: none; }
     .draft { stroke-dasharray: 6 3; }
-    .lasso { fill: rgba(52, 81, 178, 0.08); stroke: var(--dn-accent); stroke-dasharray: 4 2; pointer-events: none; }
+    .lasso { fill: var(--dn-accent); fill-opacity: 0.08; stroke: var(--dn-accent); stroke-dasharray: 4 2; pointer-events: none; }
 
     .undo-tip {
         position: absolute;

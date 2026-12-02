@@ -43,6 +43,7 @@
         "data-navigator": ">=2.0.0"
     },
     "devDependencies": {
+        "@data-navigator/theme": "*",
         "d3-array": "^3.0.0",
         "d3-drag": "^3.0.0",
         "d3-force": "^3.0.0",

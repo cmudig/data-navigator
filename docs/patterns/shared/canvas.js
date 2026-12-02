@@ -8,46 +8,27 @@ const FONT = 'Inter, ui-sans-serif, system-ui, -apple-system, sans-serif';
 // Up to 5 categorical slots, each a light fill with an outline in the same hue.
 // Every outline passes 3:1 against the surface and its own fill.
 // grey and accent highlight one category when the rest can't be labeled directly.
-const THEMES = {
-    light: {
-        surface: '#fcfcfb',
-        text: '#0b0b0b',
-        muted: '#52514e',
-        grid: '#e6e5e0',
-        axis: '#a3a29b',
-        series: [
-            { fill: '#f4f8fd', stroke: '#2a78d6' },
-            { fill: '#fdf4f8', stroke: '#e46293' },
-            { fill: '#f4fdfa', stroke: '#1aa674' },
-            { fill: '#fffbf2', stroke: '#c48500' },
-            { fill: '#fef6f3', stroke: '#eb6834' }
-        ],
-        grey: { fill: '#f5f5f5', stroke: '#767676' },
-        accent: { fill: '#2a78d6', stroke: '#2a78d6' },
-        sequential: ['#cde2fb', '#9ec5f4', '#3987e5', '#184f95', '#0d366b']
-    },
-    dark: {
-        surface: '#1a1a19',
-        text: '#f0efec',
-        muted: '#c3c2b7',
-        grid: '#2e2e2c',
-        axis: '#6b6a64',
-        series: [
-            { fill: '#134c90', stroke: '#5c9cea' },
-            { fill: '#832044', stroke: '#dc7097' },
-            { fill: '#116a4b', stroke: '#1fc78d' },
-            { fill: '#a36c00', stroke: '#ffcd6b' },
-            { fill: '#8b3918', stroke: '#e48a66' }
-        ],
-        grey: { fill: '#2e2e2c', stroke: '#8c8c88' },
-        accent: { fill: '#3987e5', stroke: '#3987e5' },
-        sequential: ['#0d366b', '#104281', '#1c5cab', '#5598e7', '#86b6ef']
-    }
-};
+// The values live in @data-navigator/theme (tokens.css, --dn-chart-*), so canvas charts
+// follow the same light, dark, and more-contrast settings as the page. Client only.
+const SLOTS = [0, 1, 2, 3, 4];
 
 export const getTheme = () => {
-    const dark = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
-    return { dark, ...(dark ? THEMES.dark : THEMES.light) };
+    const root = document.documentElement;
+    const style = getComputedStyle(root);
+    const token = name => style.getPropertyValue(`--dn-chart-${name}`).trim();
+    const accent = token('accent');
+    return {
+        dark: root.classList.contains('dark'),
+        surface: token('surface'),
+        text: token('text'),
+        muted: token('muted'),
+        grid: token('grid'),
+        axis: token('axis'),
+        series: SLOTS.map(n => ({ fill: token(`${n}-fill`), stroke: token(`${n}-stroke`) })),
+        grey: { fill: token('grey-fill'), stroke: token('grey-stroke') },
+        accent: { fill: accent, stroke: accent },
+        sequential: SLOTS.map(n => token(`seq-${n}`))
+    };
 };
 
 // Creates a crisp canvas. The canvas is one image to assistive tech, described by its alt text.

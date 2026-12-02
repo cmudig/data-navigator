@@ -150,7 +150,7 @@
     }
 
     .preview-tab-btn:hover {
-        background: var(--dn-hover);
+        background: var(--dn-accent-soft);
         color: var(--dn-text);
     }
 
