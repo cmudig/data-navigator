@@ -300,7 +300,11 @@
     }
     :global(#export-preview .dn-node-path) {
         fill: none;
-        stroke: #1b1b1b;
-        stroke-width: 3;
+        stroke: var(--dn-focus-image);
+        stroke-width: var(--dn-focus-width);
+    }
+
+    :global(#export-preview .dn-node-svg) {
+        filter: drop-shadow(0 0 1px var(--dn-focus-image-halo)) drop-shadow(0 0 1px var(--dn-focus-image-halo));
     }
 </style>

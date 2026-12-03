@@ -259,7 +259,7 @@
     .col-name-input {
         flex: 1;
         padding: calc(var(--dn-space) * 0.5) calc(var(--dn-space) * 1);
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: var(--dn-radius);
         background: var(--dn-bg);
         color: var(--dn-text);
@@ -269,7 +269,7 @@
     }
 
     .col-name-input:focus {
-        outline: 2px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 1px;
     }
 
@@ -288,15 +288,15 @@
     }
 
     .type-toggle-num {
-        background: #dbeafe;
-        color: #1e40af;
-        border-color: #93c5fd;
+        background: var(--dn-accent-soft);
+        color: var(--dn-accent);
+        border-color: var(--dn-accent);
     }
 
     .type-toggle-cat {
-        background: #fce7f3;
-        color: #9d174d;
-        border-color: #f9a8d4;
+        background: var(--dn-highlight);
+        color: var(--dn-heading);
+        border-color: var(--dn-heading);
     }
 
     .btn-remove-col {
@@ -318,7 +318,9 @@
     }
 
     .btn-remove-col:disabled {
-        opacity: 0.3;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border: 1px dashed var(--dn-control);
         cursor: not-allowed;
     }
 
@@ -385,8 +387,8 @@
         vertical-align: middle;
     }
 
-    .col-badge-num { background: #dbeafe; color: #1e40af; }
-    .col-badge-cat { background: #fce7f3; color: #9d174d; }
+    .col-badge-num { background: var(--dn-accent-soft); color: var(--dn-accent); }
+    .col-badge-cat { background: var(--dn-highlight); color: var(--dn-heading); }
 
     .entry-cell {
         width: 100%;
@@ -402,7 +404,7 @@
     }
 
     .entry-cell:focus {
-        outline: 2px solid var(--dn-accent);
+        outline: var(--dn-focus-width) solid var(--dn-focus);
         outline-offset: 1px;
     }
 
@@ -438,8 +440,8 @@
 
     .btn-primary {
         background: var(--dn-accent);
-        color: #fff;
-        border: none;
+        color: var(--dn-on-accent);
+        border: 1px solid var(--dn-accent);
         padding: calc(var(--dn-space) * 0.75) calc(var(--dn-space) * 2);
         border-radius: var(--dn-radius);
         font-size: 0.875rem;
@@ -454,7 +456,9 @@
     }
 
     .btn-primary:disabled {
-        opacity: 0.4;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border: 1px dashed var(--dn-control);
         cursor: not-allowed;
     }
 

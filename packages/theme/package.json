@@ -1,0 +1,30 @@
+{
+    "name": "@data-navigator/theme",
+    "private": true,
+    "version": "0.0.0",
+    "type": "module",
+    "description": "Shared styling for the Data Navigator docs sites and skeleton app.",
+    "exports": {
+        "./tokens.css": "./tokens.css",
+        "./libraries.css": "./libraries.css",
+        "./vitepress": "./vitepress/index.ts"
+    },
+    "scripts": {
+        "contrast": "node check-contrast.mjs"
+    },
+    "dependencies": {
+        "@fontsource-variable/montserrat": "^5.3.0"
+    },
+    "peerDependencies": {
+        "vitepress": "^1.4.0",
+        "vue": "^3.5.0"
+    },
+    "peerDependenciesMeta": {
+        "vitepress": {
+            "optional": true
+        },
+        "vue": {
+            "optional": true
+        }
+    }
+}

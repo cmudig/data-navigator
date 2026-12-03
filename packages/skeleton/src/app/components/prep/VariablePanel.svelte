@@ -220,27 +220,15 @@
     }
 
     .var-badge-num {
-        background: #dbeafe;
-        color: #1e40af;
-        border-color: #93c5fd;
-    }
-
-    :global(.dark) .var-badge-num {
-        background: rgba(30, 64, 175, 0.25);
-        color: #93c5fd;
-        border-color: #1e40af;
+        background: var(--dn-accent-soft);
+        color: var(--dn-accent);
+        border-color: var(--dn-accent);
     }
 
     .var-badge-cat {
-        background: #fce7f3;
-        color: #9d174d;
-        border-color: #f9a8d4;
-    }
-
-    :global(.dark) .var-badge-cat {
-        background: rgba(157, 23, 77, 0.25);
-        color: #f9a8d4;
-        border-color: #9d174d;
+        background: var(--dn-highlight);
+        color: var(--dn-heading);
+        border-color: var(--dn-heading);
     }
 
     .var-badge-muted {
@@ -407,6 +395,6 @@
     }
 
     .var-item-removed {
-        opacity: 0.7;
+        color: var(--dn-text-muted);
     }
 </style>

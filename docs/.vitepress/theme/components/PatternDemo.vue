@@ -195,8 +195,16 @@ watch(selected, () => mount());
     margin-top: 0.5rem;
 }
 .pattern-chart .dn-node.is-current .dn-node-path {
-    stroke: var(--vp-c-brand-1);
-    stroke-width: 3px;
+    stroke: var(--dn-focus);
+    stroke-width: var(--dn-focus-width);
+}
+.pattern-chart .dn-node.is-current .dn-node-svg {
+    filter: drop-shadow(0 0 1px var(--dn-focus-halo)) drop-shadow(0 0 1px var(--dn-focus-halo));
+}
+@media (forced-colors: active) {
+    .pattern-chart .dn-node.is-current .dn-node-path {
+        stroke: Highlight;
+    }
 }
 .pattern-label {
     font-size: 0.8rem;

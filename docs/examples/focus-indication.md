@@ -12,32 +12,23 @@ onMounted(async () => {
 </script>
 
 <style>
+/* Chart colors and the indicator come from the theme tokens. */
 .fi-page {
-    --fi-c0-fill: #f4f8fd;
-    --fi-c0-stroke: #2a78d6;
-    --fi-c1-fill: #fdf4f8;
-    --fi-c1-stroke: #e46293;
-    --fi-c2-fill: #f4fdfa;
-    --fi-c2-stroke: #1aa674;
-    --fi-c3-fill: #fffbf2;
-    --fi-c3-stroke: #c48500;
-}
-.dark .fi-page {
-    --fi-c0-fill: #134c90;
-    --fi-c0-stroke: #5c9cea;
-    --fi-c1-fill: #832044;
-    --fi-c1-stroke: #dc7097;
-    --fi-c2-fill: #116a4b;
-    --fi-c2-stroke: #1fc78d;
-    --fi-c3-fill: #a36c00;
-    --fi-c3-stroke: #ffcd6b;
+    --fi-c0-fill: var(--dn-chart-0-fill);
+    --fi-c0-stroke: var(--dn-chart-0-stroke);
+    --fi-c1-fill: var(--dn-chart-1-fill);
+    --fi-c1-stroke: var(--dn-chart-1-stroke);
+    --fi-c2-fill: var(--dn-chart-2-fill);
+    --fi-c2-stroke: var(--dn-chart-2-stroke);
+    --fi-c3-fill: var(--dn-chart-3-fill);
+    --fi-c3-stroke: var(--dn-chart-3-stroke);
 }
 .fi-figure {
     max-width: 420px;
     margin: 1rem 0;
     padding: 0.75rem;
     border: 1px solid var(--vp-c-divider);
-    border-radius: 8px;
+    border-radius: var(--dn-radius);
     background: var(--vp-c-bg);
 }
 .fi-svg {
@@ -72,11 +63,11 @@ onMounted(async () => {
     stroke-linejoin: round;
 }
 .fi-halo {
-    stroke: var(--vp-c-bg);
+    stroke: var(--dn-focus-halo);
     stroke-width: 6;
 }
 .fi-indicator {
-    stroke: var(--vp-c-text-1);
+    stroke: var(--dn-focus);
     stroke-width: 3;
 }
 </style>
@@ -93,7 +84,7 @@ A focus indicator shows where someone is in a chart. Keyboard users, switch user
 - **Match the shape of what is focused.** A box for a bar, an outline around each segment of a series, a band for a line, a hull for a group of points.
 - **Leave a gap.** Pad the indicator outward so it doesn't cover the mark or change how big it looks.
 - **Keep it on top.** Draw the focused mark above other marks so nothing covers it ([WCAG 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)).
-- **Contrast with the marks and the background.** Marks come in many colors. The figures here draw the indicator twice: a wide stroke in the background color, then a narrower stroke in the text color on top. This keeps it visible on any mark.
+- **Contrast with the marks and the background.** Marks come in many colors. The figures here draw the indicator twice: a wide stroke in the background color, then a narrower stroke in the focus color on top. This keeps it visible on any mark.
 - **Don't rely on color alone.** A change in fill or opacity is easy to miss. An outline adds shape.
 
 [Chartability](https://www.frank.computer/chartability/) covers these and related checks in more depth.

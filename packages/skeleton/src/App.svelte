@@ -115,15 +115,24 @@
         }
     }
 
+    // Follows the system setting until someone picks a theme with the toggle.
     const THEME_KEY = 'dn-skeleton-theme';
     const stored = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
-    let isDark = $state(stored ? stored === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches);
+    const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
+    let isDark = $state(stored ? stored === 'dark' : systemDark.matches);
+    let followSystem = !stored;
     $effect(() => {
         document.documentElement.classList.toggle('dark', isDark);
+    });
+    $effect(() => {
+        const onChange = (e: MediaQueryListEvent) => { if (followSystem) isDark = e.matches; };
+        systemDark.addEventListener('change', onChange);
+        return () => systemDark.removeEventListener('change', onChange);
     });
 
     function toggleTheme() {
         isDark = !isDark;
+        followSystem = false;
         try { localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light'); } catch {}
     }
 
@@ -382,9 +391,9 @@
         min-width: 240px;
         max-height: 280px;
         overflow-y: auto;
-        background: var(--dn-surface, #fff);
-        border: 1px solid var(--dn-border, #e2e2e2);
-        border-radius: var(--dn-radius, 6px);
+        background: var(--dn-surface);
+        border: 1px solid var(--dn-control);
+        border-radius: var(--dn-radius);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
         padding: calc(var(--dn-space) * 0.5) 0;
     }
@@ -442,12 +451,20 @@
         flex-shrink: 0;
     }
 
+    /* The shell fills the viewport only when there is room for the panels. Otherwise
+       (small screens, high zoom, large text) the page scrolls. Matches global.css. */
     :global(body) {
         display: flex;
         flex-direction: column;
-        height: 100dvh;
-        overflow: hidden;
+        min-height: 100dvh;
         margin: 0;
+    }
+
+    @media (min-width: 48em) and (min-height: 32em) {
+        :global(body) {
+            height: 100dvh;
+            overflow: hidden;
+        }
     }
 
     main {
@@ -468,7 +485,8 @@
         min-height: 0;
     }
 
-    :global(.workspace > aside:not(.workspace-panel)) {
+    /* Zero specificity, so a step's own panel (e.g. Testing's scrolling inspector) can override it. */
+    :global(:where(.workspace > aside:not(.workspace-panel))) {
         overflow: hidden;
     }
 </style>

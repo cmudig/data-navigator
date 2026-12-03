@@ -275,20 +275,15 @@
 
 <style>
     .sr-section.sr-warn {
-        background: #fff4f2;
-        border-color: #c62828;
+        background: var(--dn-danger-soft);
+        border-color: var(--dn-danger);
         border-style: dashed;
-        color: #8e1b1b;
+        color: var(--dn-danger);
     }
 
     .sr-warn .sr-label,
     .sr-warn .sr-value {
         color: inherit;
-    }
-
-    :global(.dark) .sr-section.sr-warn {
-        background: #3a1513;
-        color: #ffb4a9;
     }
 
     /* ─── Canvas controls (show nodes/edges, above canvas) ─────────── */
@@ -410,11 +405,11 @@
         gap: 6px;
         align-items: baseline;
         flex-wrap: wrap;
-        background: #f0fdf4;
-        border: 1px solid #86efac;
+        background: var(--dn-success-soft);
+        border: 1px solid var(--dn-success);
         padding: 6px;
-        border-radius: 4px;
-        color: #166534;
+        border-radius: var(--dn-radius);
+        color: var(--dn-success);
     }
 
     .sr-label {
@@ -436,7 +431,7 @@
         font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.05em;
-        color: var(--dn-muted);
+        color: var(--dn-text-muted);
         margin: 8px 0 2px;
     }
 
@@ -591,15 +586,17 @@
         font-size: 0.8rem;
         font-weight: 600;
         background: var(--dn-accent);
-        color: #fff;
-        border: none;
-        border-radius: 4px;
+        color: var(--dn-on-accent);
+        border: 1px solid var(--dn-accent);
+        border-radius: var(--dn-radius);
         cursor: pointer;
         transition: opacity 0.1s;
     }
 
     .btn-primary:disabled {
-        opacity: 0.45;
+        background: var(--dn-surface);
+        color: var(--dn-text-muted);
+        border: 1px dashed var(--dn-control);
         cursor: not-allowed;
     }
 
@@ -674,21 +671,13 @@
         font-size: 0.7rem;
     }
 
-    /* Light mode log colors */
-    :global(.log-navigate .log-kind) { color: #3451b2; }
-    :global(.log-enter    .log-kind) { color: #059669; }
-    :global(.log-exit     .log-kind) { color: #dc2626; }
-    :global(.log-select   .log-kind) { color: #d97706; }
-    :global(.log-hover    .log-kind) { color: #7c3aed; }
-    :global(.log-keypress .log-kind) { color: #475569; }
-
-    /* Dark mode log colors */
-    :global(.dark .log-navigate .log-kind) { color: #7aa2f7; }
-    :global(.dark .log-enter    .log-kind) { color: #73daca; }
-    :global(.dark .log-exit     .log-kind) { color: #f7768e; }
-    :global(.dark .log-select   .log-kind) { color: #ff9e64; }
-    :global(.dark .log-hover    .log-kind) { color: #bb9af7; }
-    :global(.dark .log-keypress .log-kind) { color: #a9b1d6; }
+    /* Event kinds. The kind is also written out, so color is a second cue. */
+    :global(.log-navigate .log-kind) { color: var(--dn-accent); }
+    :global(.log-enter    .log-kind) { color: var(--dn-success); }
+    :global(.log-exit     .log-kind) { color: var(--dn-danger); }
+    :global(.log-select   .log-kind) { color: var(--dn-warning); }
+    :global(.log-hover    .log-kind) { color: var(--dn-heading); }
+    :global(.log-keypress .log-kind) { color: var(--dn-text-muted); }
 
     .log-label {
         flex: 1;
@@ -715,10 +704,8 @@
         flex-shrink: 0;
         font-weight: 700;
     }
-    .log-navigated.yes { color: #059669; }
-    .log-navigated.no  { color: #dc2626; }
-    :global(.dark) .log-navigated.yes { color: #73daca; }
-    :global(.dark) .log-navigated.no  { color: #f7768e; }
+    .log-navigated.yes { color: var(--dn-success); }
+    .log-navigated.no  { color: var(--dn-danger); }
 
     .log-time {
         font-size: 0.65rem;
@@ -793,8 +780,13 @@
 
     :global(#dn-test-canvas-root .dn-node-path) {
         fill: none;
-        stroke: #333;
-        stroke-width: calc(3px / var(--canvas-scale, 1));
+        stroke: var(--dn-focus-image);
+        stroke-width: calc(var(--dn-focus-width) / var(--canvas-scale, 1));
+    }
+
+    /* Drawn over the chart image, which the theme doesn't color: use the fixed pair and its halo. */
+    :global(#dn-test-canvas-root .dn-node-svg) {
+        filter: drop-shadow(0 0 1px var(--dn-focus-image-halo)) drop-shadow(0 0 1px var(--dn-focus-image-halo));
     }
 
     :global(#dn-test-canvas-root .dn-exit-position) {
@@ -821,19 +813,7 @@
         max-height: 160px;
     }
 
-    /* ─── Text chat: replace hardcoded #ccc borders with CSS vars (both modes) ── */
-    :global(#dn-test-chat .dn-text-chat-log) {
-        border-color: var(--dn-border);
-    }
-
-    :global(#dn-test-chat .dn-text-chat-controls) {
-        border-color: var(--dn-border);
-    }
-
-    :global(#dn-test-chat .dn-text-chat-form) {
-        border-color: var(--dn-border);
-    }
-
+    /* Text chat borders come from the theme's libraries.css. */
     :global(#dn-test-chat .dn-text-chat-form button) {
         border-left-color: var(--dn-control);
     }

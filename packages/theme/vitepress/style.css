@@ -1,0 +1,849 @@
+/* Shared VitePress styles for the Data Navigator sites.
+ * Values come from ../tokens.css. Sizes that text depends on are in rem or em, and line
+ * heights are unitless, so reading surfaces follow the reader's browser text size.
+ */
+
+/* ── Tokens onto VitePress ─────────────────────────────────────────────────
+ * html:root outranks VitePress's own :root and .dark blocks without relying on load order.
+ */
+
+html:root {
+    --vp-font-family-base: var(--dn-font);
+    --vp-font-family-mono: var(--dn-font-mono);
+    --vp-layout-top-height: var(--dn-rule);
+
+    --vp-c-bg: var(--dn-bg);
+    --vp-c-bg-alt: var(--dn-surface);
+    --vp-c-bg-soft: var(--dn-surface);
+    --vp-c-bg-elv: var(--dn-bg);
+    --vp-c-text-1: var(--dn-text);
+    --vp-c-text-2: var(--dn-text-muted);
+    --vp-c-text-3: var(--dn-text-muted);
+    --vp-c-divider: var(--dn-border);
+    --vp-c-gutter: var(--dn-border);
+    --vp-c-border: var(--dn-control);
+
+    --vp-c-brand-1: var(--dn-accent);
+    --vp-c-brand-2: var(--dn-accent-hover);
+    --vp-c-brand-3: var(--dn-accent);
+    --vp-c-brand-soft: var(--dn-accent-soft);
+    --vp-c-tip-1: var(--dn-accent);
+    --vp-c-tip-2: var(--dn-accent-hover);
+    --vp-c-tip-3: var(--dn-accent);
+    --vp-c-tip-soft: var(--dn-accent-soft);
+    --vp-c-success-1: var(--dn-success);
+    --vp-c-success-soft: var(--dn-success-soft);
+    --vp-c-warning-1: var(--dn-warning);
+    --vp-c-warning-soft: var(--dn-warning-soft);
+    --vp-c-danger-1: var(--dn-danger);
+    --vp-c-danger-soft: var(--dn-danger-soft);
+    --vp-c-default-soft: var(--dn-surface);
+
+    --vp-nav-bg-color: var(--dn-bg);
+    --vp-nav-screen-bg-color: var(--dn-bg);
+    --vp-local-nav-bg-color: var(--dn-bg);
+    --vp-sidebar-bg-color: var(--dn-surface);
+
+    --vp-code-color: var(--dn-code);
+    --vp-code-bg: var(--dn-surface);
+    --vp-code-block-bg: var(--dn-surface);
+    --vp-code-line-number-color: var(--dn-text-muted);
+    --vp-code-link-color: var(--dn-link);
+    --vp-code-link-hover-color: var(--dn-link);
+
+    --vp-button-brand-bg: var(--dn-accent);
+    --vp-button-brand-border: var(--dn-accent);
+    --vp-button-brand-text: var(--dn-on-accent);
+    --vp-button-brand-hover-bg: var(--dn-accent-hover);
+    --vp-button-brand-hover-border: var(--dn-accent-hover);
+    --vp-button-brand-hover-text: var(--dn-on-accent);
+    --vp-button-brand-active-bg: var(--dn-accent-hover);
+    --vp-button-brand-active-border: var(--dn-accent-hover);
+    --vp-button-brand-active-text: var(--dn-on-accent);
+    --vp-button-alt-bg: var(--dn-bg);
+    --vp-button-alt-border: var(--dn-control);
+    --vp-button-alt-text: var(--dn-accent);
+    --vp-button-alt-hover-bg: var(--dn-accent-soft);
+    --vp-button-alt-hover-border: var(--dn-accent);
+    --vp-button-alt-hover-text: var(--dn-accent);
+
+    --vp-input-border-color: var(--dn-control);
+    --vp-local-search-highlight-bg: var(--dn-accent);
+    --vp-local-search-highlight-text: var(--dn-on-accent);
+
+    --vp-custom-block-tip-bg: var(--dn-accent-soft);
+    --vp-custom-block-tip-border: var(--dn-accent);
+    --vp-custom-block-tip-text: var(--dn-text);
+    --vp-custom-block-info-bg: var(--dn-surface);
+    --vp-custom-block-info-border: var(--dn-control);
+    --vp-custom-block-info-text: var(--dn-text);
+    --vp-custom-block-note-bg: var(--dn-surface);
+    --vp-custom-block-note-border: var(--dn-control);
+    --vp-custom-block-note-text: var(--dn-text);
+    --vp-custom-block-warning-bg: var(--dn-warning-soft);
+    --vp-custom-block-warning-border: var(--dn-warning);
+    --vp-custom-block-warning-text: var(--dn-text);
+    --vp-custom-block-danger-bg: var(--dn-danger-soft);
+    --vp-custom-block-danger-border: var(--dn-danger);
+    --vp-custom-block-danger-text: var(--dn-text);
+    --vp-custom-block-caution-bg: var(--dn-danger-soft);
+    --vp-custom-block-caution-border: var(--dn-danger);
+    --vp-custom-block-caution-text: var(--dn-text);
+    --vp-custom-block-important-bg: var(--dn-accent-soft);
+    --vp-custom-block-important-border: var(--dn-accent);
+    --vp-custom-block-important-text: var(--dn-text);
+    --vp-custom-block-details-bg: var(--dn-surface);
+    --vp-custom-block-details-border: var(--dn-control);
+    --vp-custom-block-details-text: var(--dn-text);
+    /* Inline code keeps the page background inside tinted blocks, so crimson stays at 4.5:1. */
+    --vp-custom-block-tip-code-bg: var(--dn-bg);
+    --vp-custom-block-info-code-bg: var(--dn-bg);
+    --vp-custom-block-note-code-bg: var(--dn-bg);
+    --vp-custom-block-warning-code-bg: var(--dn-bg);
+    --vp-custom-block-danger-code-bg: var(--dn-bg);
+    --vp-custom-block-caution-code-bg: var(--dn-bg);
+    --vp-custom-block-important-code-bg: var(--dn-bg);
+    --vp-custom-block-details-code-bg: var(--dn-bg);
+
+    --vp-badge-tip-bg: var(--dn-accent-soft);
+    --vp-badge-tip-text: var(--dn-accent);
+    --vp-badge-tip-border: transparent;
+    --vp-badge-info-bg: var(--dn-surface);
+    --vp-badge-info-text: var(--dn-text-muted);
+    --vp-badge-info-border: transparent;
+    --vp-badge-warning-bg: var(--dn-warning-soft);
+    --vp-badge-warning-text: var(--dn-warning);
+    --vp-badge-warning-border: transparent;
+    --vp-badge-danger-bg: var(--dn-danger-soft);
+    --vp-badge-danger-text: var(--dn-danger);
+    --vp-badge-danger-border: transparent;
+
+    /* Leave the reader's default text size alone (VitePress pins it to 16px). */
+    font-size: 100%;
+}
+
+html body {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* 6px navy rule across the top, as on frank.computer. Drawn in the layout-top slot so
+   VitePress offsets the nav, sidebar, and content by the same height. */
+.dn-top-rule {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: var(--vp-layout-top-height);
+    background: var(--dn-accent);
+    z-index: var(--vp-z-index-layout-top);
+}
+
+/* ── Nav ───────────────────────────────────────────────────────────────────
+ * The nav bar is a fixed 64px row that VitePress cannot reflow, so its text stays in px
+ * (page zoom still scales it). Reading surfaces below follow the reader's text size.
+ */
+
+.VPNavBar .VPNavBarTitle .title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--dn-heading);
+}
+
+/* Lavender highlighter behind the site title. Decorative, so it can drop out in forced colors. */
+.VPNavBar .VPNavBarTitle .title > span {
+    padding: 0 0.15em;
+    background-image: linear-gradient(transparent 60%, var(--dn-highlight) 60%);
+    background-repeat: no-repeat;
+    background-size: 85% 100%;
+    background-position: center;
+    transition: background-size 0.15s ease-in-out;
+}
+
+.VPNavBar .VPNavBarTitle .title:hover > span {
+    background-size: 100% 100%;
+}
+
+.VPNav .VPNavBar .VPNavBarMenuLink {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dn-text-muted);
+}
+
+.VPNav .VPNavBar .VPNavBarMenuLink > span {
+    text-decoration-line: underline;
+    text-decoration-color: var(--dn-link-underline);
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.3em;
+    text-decoration-skip-ink: none;
+}
+
+.VPNav .VPNavBar .VPNavBarMenuLink:hover {
+    color: var(--dn-text);
+}
+
+/* Current section: body text color and a heavy bar, so it is marked by shape as well as color. */
+.VPNav .VPNavBar .VPNavBarMenuLink.active {
+    color: var(--dn-text);
+}
+
+.VPNav .VPNavBar .VPNavBarMenuLink.active > span {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.25em;
+}
+
+.VPNav .VPNavBarMenuGroup .button {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--dn-text-muted);
+}
+
+/* ── Sidebar ─────────────────────────────────────────────────────────────── */
+
+.VPSidebar .VPSidebarItem .text {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+}
+
+.VPSidebar .VPSidebarItem .link > .text {
+    text-decoration-line: underline;
+    text-decoration-color: var(--dn-link-underline);
+    text-decoration-thickness: 0.1em;
+    text-underline-offset: 0.25em;
+}
+
+html .VPSidebar .VPSidebarItem.is-active > .item .link > .text {
+    color: var(--dn-text);
+    font-weight: 600;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.2em;
+}
+
+/* ── Aside outline and doc footer ──────────────────────────────────────────
+ * VitePress component styles are scoped (an extra attribute selector), so these
+ * overrides start with html to outrank them regardless of load order.
+ */
+
+html .VPDocAsideOutline .outline-title {
+    font-size: 0.8125rem;
+}
+
+html .VPDocAsideOutline .outline-link,
+html .VPDocOutlineItem .outline-link {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    padding: 0.25rem 0;
+}
+
+html .VPDocFooter .edit-link-button,
+html .VPDocFooter .last-updated-text,
+html .VPDocFooter .title {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+html .VPDocFooter .desc {
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+
+html .VPFooter {
+    background-color: var(--dn-footer-bg);
+    border-top: 0;
+}
+
+html .VPFooter .container .message,
+html .VPFooter .container .copyright {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--dn-footer-text);
+}
+
+html .VPFooter .container a {
+    color: var(--dn-footer-text);
+    text-decoration-color: var(--dn-footer-underline);
+}
+
+/* ── Doc typography ──────────────────────────────────────────────────────── */
+
+.vp-doc h1,
+.vp-doc h2,
+.vp-doc h3,
+.vp-doc h4,
+.vp-doc h5,
+.vp-doc h6 {
+    color: var(--dn-heading);
+    letter-spacing: normal;
+}
+
+.vp-doc h1 {
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1.15;
+}
+
+.vp-doc h2 {
+    margin: 3rem 0 1rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--dn-border);
+    padding: 0 0 0.3rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+/* The page title keeps its id (for links and local search) but drops the # link. */
+.vp-doc h1 .header-anchor {
+    display: none;
+}
+
+.vp-doc h2 .header-anchor {
+    top: 0;
+}
+
+.vp-doc h3 {
+    margin-top: 2rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.vp-doc h4 {
+    margin-top: 1.5rem;
+    font-size: 1.125rem;
+    line-height: 1.4;
+}
+
+.vp-doc h5,
+.vp-doc h6 {
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+@media (min-width: 48em) {
+    .vp-doc h1 {
+        font-size: 2.6rem;
+    }
+}
+
+.vp-doc p,
+.vp-doc li {
+    line-height: var(--dn-leading);
+}
+
+.vp-doc blockquote {
+    border-left: 4px solid var(--dn-highlight);
+    color: var(--dn-heading);
+}
+
+.vp-doc blockquote > p {
+    font-size: 1rem;
+}
+
+.vp-doc th,
+.vp-doc td {
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.vp-doc th {
+    color: var(--dn-text);
+}
+
+/* Links: a bar under the text that thickens on hover. Built from text-decoration (not a
+   background image) so it stays visible in forced colors and follows text spacing. */
+.vp-doc a:where(:not(.header-anchor, .dn-button)) {
+    color: var(--dn-link);
+    text-decoration-line: underline;
+    text-decoration-color: var(--dn-link-underline);
+    text-decoration-thickness: 0.15em;
+    text-underline-offset: 0.15em;
+    text-decoration-skip-ink: none;
+    transition:
+        text-decoration-color 0.15s ease-in-out,
+        text-decoration-thickness 0.15s ease-in-out;
+}
+
+.vp-doc a:where(:not(.header-anchor, .dn-button)):hover {
+    color: var(--dn-link);
+    text-decoration-color: var(--dn-link);
+    text-decoration-thickness: 0.25em;
+}
+
+/* Code: a crimson rule on the left of every block, as on frank.computer. */
+.vp-doc div[class*='language-'] {
+    border-left: 4px solid var(--dn-code);
+    border-radius: var(--dn-radius);
+}
+
+.vp-doc div[class*='language-'] > span.lang,
+.vp-doc [class*='language-'] > button.copy {
+    font-size: 0.75rem;
+}
+
+/* Custom blocks: a left rule instead of a tinted box with rounded corners. */
+.vp-doc .custom-block {
+    border-width: 0 0 0 4px;
+    border-radius: var(--dn-radius);
+    font-size: 0.9375rem;
+}
+
+.vp-doc .custom-block p {
+    line-height: 1.6;
+}
+
+.vp-doc .custom-block .custom-block-title {
+    font-weight: 700;
+}
+
+/* ── Controls inside docs content ────────────────────────────────────────────
+ * Zero specificity, so examples and readers' styles can override them.
+ */
+
+.vp-doc :where(button, input, select, textarea, summary, .dn-entry-button) {
+    border: 1px solid var(--dn-control);
+    border-radius: var(--dn-radius);
+    font-family: inherit;
+}
+
+.vp-doc :where(button, select, .dn-entry-button) {
+    font-size: 0.875rem;
+}
+
+.vp-doc :where(input, textarea) {
+    font-size: 1rem;
+}
+
+.vp-doc :where(input[type='text'], input[type='email'], input[type='search'], textarea) {
+    padding: 0.5rem;
+    background: var(--dn-bg);
+    color: var(--dn-text);
+}
+
+.vp-doc :where(button, input[type='button'], input[type='submit'], .dn-entry-button) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+}
+
+/* Stays a list item so the disclosure marker shows. */
+.vp-doc :where(summary) {
+    min-height: 2.75rem;
+    padding: 0.5rem;
+    cursor: pointer;
+}
+
+.vp-doc :where(button:disabled, input:disabled) {
+    color: var(--dn-text-muted);
+    border-style: dashed;
+    cursor: not-allowed;
+}
+
+/* Homepage-style button: thin border, a heavier bottom edge, a tint on hover. No gradients. */
+.dn-button,
+.vp-doc a.dn-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--dn-control);
+    border-bottom-width: 2px;
+    border-radius: var(--dn-radius);
+    background: var(--dn-bg);
+    color: var(--dn-accent);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+}
+
+.dn-button:hover,
+.vp-doc a.dn-button:hover {
+    border-color: var(--dn-accent);
+    background: var(--dn-accent-soft);
+    color: var(--dn-accent);
+}
+
+.dn-button.primary,
+.vp-doc a.dn-button.primary {
+    border-color: var(--dn-accent);
+    background: var(--dn-accent);
+    color: var(--dn-on-accent);
+}
+
+.dn-button.primary:hover,
+.vp-doc a.dn-button.primary:hover {
+    border-color: var(--dn-accent-hover);
+    background: var(--dn-accent-hover);
+    color: var(--dn-on-accent);
+}
+
+/* ── Focus ───────────────────────────────────────────────────────────────────
+ * One indicator for every control. html :focus-visible ties VitePress's
+ * button:focus-visible and wins by coming later.
+ */
+
+html :focus-visible {
+    outline: var(--dn-focus-width) solid var(--dn-focus);
+    outline-offset: var(--dn-focus-offset);
+}
+
+.VPNavBarSearch .DocSearch-Button:focus-visible {
+    outline: var(--dn-focus-width) solid var(--dn-focus);
+}
+
+/* The search field is the bar around the input, so the bar carries the ring. */
+.VPLocalSearchBox .search-bar:focus-within {
+    outline: var(--dn-focus-width) solid var(--dn-focus);
+    outline-offset: 1px;
+}
+
+.VPLocalSearchBox .search-bar .search-input:focus-visible {
+    outline: none;
+}
+
+/* ── Data Navigator elements in examples ─────────────────────────────────────
+ * Data Navigator renders one .dn-node at a time over the chart. When a node has a path,
+ * the path stroke is the indicator and the node's outline stays off, so there is only
+ * ever one indicator. Only colors and widths come from here.
+ * Outlines draw outside the node, over the page, so they use the same pair as button focus
+ * with a solid halo ring: light and dark together read on any background. Paths draw inside
+ * the chart with only a thin halo, and most example charts (Bokeh, Visa, static SVG) stay
+ * light in dark mode, so paths use the --dn-focus-image pair. Charts drawn from the theme
+ * (patterns, Many Ways) set their own path indicator from --dn-focus.
+ */
+
+.dn-wrapper {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.dn-wrapper * {
+    pointer-events: auto;
+}
+
+.dn-entry-button {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    position: relative;
+    color: var(--dn-accent);
+    background: var(--dn-bg);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dn-entry-button:hover {
+    background: var(--dn-accent-soft);
+}
+
+.dn-node {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.dn-node:focus {
+    outline: var(--dn-focus-width) solid var(--dn-focus);
+    outline-offset: var(--dn-focus-offset);
+    box-shadow: 0 0 0 var(--dn-focus-offset) var(--dn-focus-halo);
+    z-index: 10;
+}
+
+.dn-node:focus:has(.dn-node-svg) {
+    outline: none;
+    box-shadow: none;
+}
+
+.dn-node-svg {
+    position: absolute;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.dn-node-path {
+    fill: none;
+    stroke: none;
+}
+
+.dn-node:focus .dn-node-path {
+    stroke: var(--dn-focus-image);
+    stroke-width: var(--dn-focus-width);
+}
+
+/* Halo between the indicator and the marks, so it reads on any fill. */
+.dn-node:focus .dn-node-svg {
+    filter: drop-shadow(0 0 1px var(--dn-focus-image-halo)) drop-shadow(0 0 1px var(--dn-focus-image-halo));
+}
+
+.dn-node-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.dn-exit-position {
+    position: absolute;
+    top: 250px;
+    left: 10px;
+    padding: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--dn-text-muted);
+    background: var(--dn-surface);
+    border: 1px solid var(--dn-control);
+    border-radius: var(--dn-radius);
+}
+
+.dn-test-class {
+    background: var(--dn-accent-soft);
+    border: 1px solid var(--dn-accent);
+}
+
+/* Transparent overlay for Bokeh and canvas charts: the outline is the indicator. */
+.dn-manual-focus-node {
+    pointer-events: none;
+    background: transparent;
+    border: none;
+    position: absolute;
+    margin: 0;
+}
+
+.dn-manual-focus-node:focus {
+    outline: var(--dn-focus-width) solid var(--dn-focus);
+    box-shadow: inset 0 0 0 2px var(--dn-focus-halo);
+}
+
+/* VitePress h2 styling does not belong inside data-navigator roots */
+.dn-root h2 {
+    margin: 0;
+    border: 0;
+    padding: 0;
+}
+
+/* ── Inspector and tooltips ──────────────────────────────────────────────── */
+
+.dn-inspector-tooltip,
+.example-tooltip,
+.tooltip {
+    position: absolute;
+    max-width: 20rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--dn-control);
+    border-radius: var(--dn-radius);
+    background: var(--dn-bg);
+    color: var(--dn-text);
+    font-size: 0.875rem;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.dn-inspector-tooltip {
+    top: 0;
+    left: 0;
+}
+
+/* The inspector positions its tooltip inline; this example needs it above the chart. */
+#bespoke-inspector-tooltip {
+    top: -154px !important;
+}
+
+.example-tooltip.hidden,
+.tooltip.hidden {
+    display: none;
+}
+
+/* ── Keyboard navigation toggle switch ───────────────────────────────────── */
+
+.dn-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.625rem 0 0.875rem;
+    cursor: pointer;
+    font-size: 0.9em;
+    color: var(--dn-text);
+    user-select: none;
+}
+
+.dn-nav-toggle input[type='checkbox'] {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 2.25rem;
+    height: 1.25rem;
+    min-height: 0;
+    padding: 0;
+    border: 1px solid var(--dn-control);
+    border-radius: 0.625rem;
+    background: var(--dn-surface);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.dn-nav-toggle input[type='checkbox']::before {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    width: calc(1.25rem - 4px);
+    height: calc(1.25rem - 4px);
+    border-radius: 50%;
+    background: var(--dn-control);
+    transition: left 0.2s;
+}
+
+.dn-nav-toggle input[type='checkbox']:checked {
+    border-color: var(--dn-accent);
+    background: var(--dn-accent);
+}
+
+.dn-nav-toggle input[type='checkbox']:checked::before {
+    left: calc(100% - 1.25rem + 3px);
+    background: var(--dn-on-accent);
+}
+
+/* Show/hide controls button */
+.toggle-controls {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: var(--dn-accent);
+    background: var(--dn-bg);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.toggle-controls:hover {
+    background: var(--dn-accent-soft);
+}
+
+/* ── Landing pages (pageClass: dn-home) ──────────────────────────────────── */
+
+.Layout.dn-home .VPDoc:not(.has-sidebar) .container,
+.Layout.dn-home .VPDoc:not(.has-sidebar) .content {
+    max-width: var(--dn-content-width);
+}
+
+.dn-home .vp-doc h1 {
+    margin-bottom: 0.5rem;
+}
+
+.dn-mark {
+    padding: 0 0.1em;
+    background-image: linear-gradient(transparent 62%, var(--dn-highlight) 62%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.dn-home .dn-lead {
+    margin-top: 0;
+    font-size: 1.2rem;
+}
+
+/* Columns wrap on their own when the screen is narrow or the text is large. */
+.dn-columns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem 2.5rem;
+    align-items: flex-start;
+    margin: 1.5rem 0 2rem;
+}
+
+.dn-columns > * {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.dn-actions,
+.dn-actions > p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.dn-actions {
+    margin: 1rem 0;
+}
+
+.vp-doc .dn-actions > p {
+    margin: 0;
+}
+
+.dn-figure {
+    margin: 0;
+}
+
+.dn-figure img {
+    padding: 0.75rem;
+    border: 1px solid var(--dn-border);
+    border-radius: var(--dn-radius);
+    background: var(--dn-figure-bg);
+}
+
+/* Plain list of related things, like the publications list on frank.computer. */
+.vp-doc .dn-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.vp-doc .dn-list > li {
+    margin: 0 0 1rem;
+}
+
+.vp-doc .dn-list > li > p {
+    margin: 0;
+}
+
+.vp-doc .dn-list li a:first-child {
+    font-weight: 700;
+}
+
+/* ── Forced colors ───────────────────────────────────────────────────────────
+ * The system palette replaces ours. Keep shapes and indicators, paint them with system colors.
+ */
+
+@media (forced-colors: active) {
+    .dn-node:focus .dn-node-path {
+        stroke: Highlight;
+    }
+
+    .dn-nav-toggle input[type='checkbox'] {
+        forced-color-adjust: none;
+        border-color: CanvasText;
+        background: Canvas;
+    }
+
+    .dn-nav-toggle input[type='checkbox']::before {
+        background: CanvasText;
+    }
+
+    .dn-nav-toggle input[type='checkbox']:checked {
+        border-color: Highlight;
+        background: Highlight;
+    }
+
+    .dn-nav-toggle input[type='checkbox']:checked::before {
+        background: HighlightText;
+    }
+
+    .dn-button,
+    .vp-doc .custom-block {
+        border-color: CanvasText;
+    }
+}
+
+/* Smooth scrolling only for readers who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

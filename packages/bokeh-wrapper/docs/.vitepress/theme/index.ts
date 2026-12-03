@@ -1,5 +1,4 @@
-import DefaultTheme from 'vitepress/theme';
+import SharedTheme from '@data-navigator/theme/vitepress';
 import 'data-navigator/text-chat.css';
-import './custom.css';
 
-export default DefaultTheme;
+export default SharedTheme;

@@ -31,11 +31,14 @@
 <svelte:window onkeydown={keydown} onkeyup={e => e.key === ' ' && (app.ui.space = false)} onblur={() => (app.ui.space = false)} />
 
 <div class="editor-step">
-    <div class="step-header">
-        <h2 id="step-heading-2" tabindex="-1">Editor</h2>
-        {#if app.built}<span class="badge" role="status">Chart built from your data.</span>{/if}
-        {#if app.ui.fit && !app.ui.scaffoldMode}<span class="badge" class:failed={app.ui.fit.state === 'failed'} role="status">{app.ui.fit.state === 'failed' ? '⚠ ' : ''}{app.ui.fit.message}</span>{/if}
-    </div>
+    <h2 id="step-heading-2" class="visually-hidden" tabindex="-1">Editor</h2>
+    <!-- Fit progress and success show in the scaffold panel. A failed fit is repeated here because it undoes a change. -->
+    {#if app.built || (app.ui.fit?.state === 'failed' && !app.ui.scaffoldMode)}
+        <div class="step-header">
+            {#if app.built}<span class="badge" role="status">Chart built from your data.</span>{/if}
+            {#if app.ui.fit?.state === 'failed' && !app.ui.scaffoldMode}<span class="badge failed" role="status"><span aria-hidden="true">⚠ </span>{app.ui.fit.message}</span>{/if}
+        </div>
+    {/if}
     {#if app.warnings.length}
         <details class="editor-warnings">
             <summary><span aria-hidden="true">⚠</span> {app.warnings.length} structure warning{app.warnings.length > 1 ? 's' : ''}</summary>
@@ -85,22 +88,14 @@
 
     .step-header {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
-        justify-content: space-between;
-        gap: calc(var(--dn-space) * 2);
+        gap: var(--dn-space) calc(var(--dn-space) * 2);
         padding-bottom: var(--dn-space);
     }
 
-    .step-header h2 {
-        margin: 0;
-        font-size: 1.5rem;
-        font-weight: 600;
-    }
-
-
-
     .badge.failed {
-        color: #b71c1c;
+        color: var(--dn-danger);
     }
 
     .badge {
@@ -131,6 +126,13 @@
         min-height: 0;
         display: flex;
         position: relative;
+    }
+
+    /* Stacked layout (matches global.css): the page scrolls, so give the canvas its own height. */
+    @media (max-width: 48em), (max-height: 32em) {
+        .editor-canvas {
+            min-height: 70vh;
+        }
     }
 
     .view-controls {

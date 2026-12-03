@@ -1,0 +1,169 @@
+/* Data Navigator's own library styles, themed for our sites.
+ *
+ * data-navigator/text-chat.css and @data-navigator/inspector/style.css ship plain defaults
+ * for everyone who installs them. Our docs, skeleton, and demos restyle them here with the
+ * tokens: colors follow light, dark, and more-contrast modes, sizes are in rem so they follow
+ * the reader's text size, and forced-colors mode keeps a visible focus.
+ *
+ * Each selector is the library's own with an `html` prefix. Components import the library
+ * CSS themselves, so it can load after this file; the prefix keeps these rules ahead of it.
+ */
+
+/* ── Text chat ───────────────────────────────────────────────────────────── */
+
+html .dn-text-chat {
+    font-family: var(--dn-font);
+    font-size: 0.875rem;
+    max-width: 25rem;
+    color: var(--dn-text);
+}
+
+html .dn-text-chat-log,
+html .dn-text-chat-controls,
+html .dn-text-chat-form {
+    border-color: var(--dn-control);
+}
+
+html .dn-text-chat-system,
+html .dn-text-chat-llm-thinking {
+    color: var(--dn-text-muted);
+}
+
+html .dn-text-chat-input-echo {
+    font-family: var(--dn-font-mono);
+    color: var(--dn-text);
+}
+
+html .dn-text-chat-response {
+    color: var(--dn-text);
+}
+
+html .dn-text-chat-controls {
+    font-size: 0.75rem;
+}
+
+html .dn-text-chat-form input[type='text'] {
+    font-size: 0.875rem;
+    background: var(--dn-bg);
+    color: var(--dn-text);
+}
+
+html .dn-text-chat-form input[type='text']:focus {
+    box-shadow: inset 0 0 0 2px var(--dn-focus);
+}
+
+html .dn-text-chat-form button {
+    border-left-color: var(--dn-control);
+    font-size: 0.875rem;
+}
+
+html .dn-text-chat-choices {
+    font-size: 0.8125rem;
+}
+
+/* Forced colors drop box-shadow, so the input needs a real outline there. */
+@media (forced-colors: active) {
+    html .dn-text-chat-form input[type='text']:focus {
+        outline: 2px solid Highlight;
+        outline-offset: -2px;
+    }
+}
+
+/* ── Inspector ───────────────────────────────────────────────────────────── */
+
+html .dn-inspector-tooltip {
+    background-color: var(--dn-bg);
+    color: var(--dn-text);
+    border-color: var(--dn-control);
+}
+
+/* The inspector sets stroke="#000" as an attribute; CSS outranks it. */
+html .dn-inspector-focus-indicator {
+    stroke: var(--dn-focus);
+}
+
+html .dn-inspector-node:focus,
+html .dn-inspector-menu summary:focus,
+html .dn-inspector-menu .dn-menu-log-btn:focus {
+    outline: var(--dn-focus-width) solid var(--dn-focus);
+}
+
+html .dn-inspector-menu {
+    min-width: min(31.25rem, 100%);
+    border-color: var(--dn-border);
+    background: var(--dn-bg);
+    color: var(--dn-text);
+    font-family: var(--dn-font-mono);
+    font-size: 0.75rem;
+}
+
+html .dn-inspector-menu summary::before,
+html .dn-inspector-menu .dn-menu-pre {
+    font-size: 0.625rem;
+}
+
+html .dn-inspector-menu .dn-menu-summary-top {
+    font-size: 0.75rem;
+}
+
+html .dn-inspector-menu .dn-menu-item-label,
+html .dn-inspector-menu .dn-menu-info,
+html .dn-inspector-menu .dn-menu-console-list:empty::after,
+html .dn-inspector-menu .dn-menu-inline-array {
+    font-size: 0.6875rem;
+}
+
+html .dn-inspector-menu .dn-menu-item:hover {
+    background: var(--dn-surface);
+}
+
+html .dn-inspector-menu .dn-menu-log-btn {
+    font-family: var(--dn-font-mono);
+    font-size: 0.625rem;
+    line-height: 1.6;
+    border-color: var(--dn-control);
+    background: var(--dn-surface);
+    color: var(--dn-text-muted);
+}
+
+html .dn-inspector-menu .dn-menu-log-btn:hover {
+    background: var(--dn-accent-soft);
+    color: var(--dn-text);
+}
+
+html .dn-inspector-menu .dn-menu-empty,
+html .dn-inspector-menu .dn-menu-console-list:empty::after,
+html .dn-inspector-menu .dn-menu-array-toggle {
+    color: var(--dn-text-muted);
+}
+
+html .dn-inspector-menu .dn-menu-pre {
+    background: var(--dn-surface);
+    border-color: var(--dn-border);
+}
+
+html .dn-inspector-menu .dn-menu-console-entry {
+    border-bottom-color: var(--dn-border);
+}
+
+html .dn-inspector-menu .dn-menu-array-collapsed,
+html .dn-inspector-menu .dn-menu-array-collapsed:hover,
+html .dn-inspector-menu .dn-menu-array-chip {
+    color: var(--dn-link);
+}
+
+html .dn-inspector-menu .dn-menu-array-expanded {
+    color: var(--dn-text);
+}
+
+html .dn-inspector-menu .dn-menu-array-chip:hover {
+    background: var(--dn-accent-soft);
+    color: var(--dn-link);
+}
+
+/* Forced colors: keep the graph's position indicator in the system highlight color. */
+@media (forced-colors: active) {
+    html .dn-inspector-focus-indicator {
+        stroke: Highlight;
+    }
+}

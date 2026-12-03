@@ -158,12 +158,8 @@
     }
 
     .error {
-        color: #b71c1c;
+        color: var(--dn-danger);
         font-weight: 600;
-    }
-
-    :global(.dark) .error {
-        color: #ff8a80;
     }
 
     textarea,

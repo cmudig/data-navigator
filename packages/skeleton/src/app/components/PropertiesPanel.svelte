@@ -496,7 +496,7 @@
 
 <style>
     .missing {
-        outline: 1px solid #c62828;
+        outline: 1px solid var(--dn-danger);
         outline-offset: 4px;
         border-radius: 2px;
     }
@@ -505,11 +505,7 @@
         margin: 0 0 var(--dn-space);
         font-size: 0.8125rem;
         font-weight: 600;
-        color: #b71c1c;
-    }
-
-    :global(.dark) .missing-note {
-        color: #ff8a80;
+        color: var(--dn-danger);
     }
 
     .kv-row.rule-row {
@@ -643,7 +639,7 @@
         font-size: 0.875rem;
         color: var(--dn-text);
         background: var(--dn-bg);
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: calc(var(--dn-radius) / 2);
         padding: calc(var(--dn-space) * 0.625) calc(var(--dn-space) * 1);
         width: 100%;
@@ -656,7 +652,8 @@
     select:focus,
     textarea:focus {
         border-color: var(--dn-accent);
-        outline: none;
+        outline: var(--dn-focus-width) solid var(--dn-focus);
+        outline-offset: 1px;
     }
 
     input[readonly] {
@@ -680,7 +677,7 @@
         width: 40px;
         height: 36px;
         padding: 2px;
-        border: 1px solid var(--dn-border);
+        border: 1px solid var(--dn-control);
         border-radius: calc(var(--dn-radius) / 2);
         cursor: pointer;
         background: var(--dn-bg);

@@ -181,9 +181,8 @@
 
     /* Segment state variants */
 
-    .qa-seg-complete .qa-seg-icon { color: #166534; }
+    .qa-seg-complete .qa-seg-icon { color: var(--dn-success); }
     .qa-seg-complete .qa-seg-label { color: var(--dn-text); }
-    :global(.dark) .qa-seg-complete .qa-seg-icon { color: #86efac; }
 
     .qa-seg-active {
         background: var(--dn-accent-soft);
@@ -239,7 +238,7 @@
         border-color: var(--dn-accent);
         color: var(--dn-accent);
     }
-    .qa-btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+    .qa-btn-back:disabled { background: var(--dn-surface); color: var(--dn-text-muted); border: 1px dashed var(--dn-control); cursor: not-allowed; }
 
     .qa-btn-skip {
         margin-left: auto;
@@ -261,7 +260,7 @@
     .qa-btn-next {
         background: var(--dn-accent);
         border: 1px solid var(--dn-accent);
-        color: #fff;
+        color: var(--dn-on-accent);
         font-weight: 500;
         margin-left: auto;
     }

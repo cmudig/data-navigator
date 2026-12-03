@@ -199,23 +199,13 @@
     }
 
     .col-badge-num {
-        background: #dbeafe;
-        color: #1e40af;
-    }
-
-    :global(.dark) .col-badge-num {
-        background: rgba(30, 64, 175, 0.25);
-        color: #93c5fd;
+        background: var(--dn-accent-soft);
+        color: var(--dn-accent);
     }
 
     .col-badge-cat {
-        background: #fce7f3;
-        color: #9d174d;
-    }
-
-    :global(.dark) .col-badge-cat {
-        background: rgba(157, 23, 77, 0.25);
-        color: #f9a8d4;
+        background: var(--dn-highlight);
+        color: var(--dn-heading);
     }
 
     .col-name {

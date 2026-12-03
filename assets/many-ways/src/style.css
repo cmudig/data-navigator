@@ -1,46 +1,32 @@
 .many-ways {
-    --mw-text: #0b0b0b;
-    --mw-muted: #52514e;
-    --mw-grid: #e6e5e0;
-    --mw-surface: var(--vp-c-bg, #fff);
-    --mw-soft: var(--vp-c-bg-soft, #f6f6f7);
-    --mw-divider: var(--vp-c-divider, #d4d4d4);
-    --mw-focus: var(--mw-text);
-    --mw-c0-fill: #f4f8fd;
-    --mw-c0-stroke: #2a78d6;
-    --mw-c1-fill: #fdf4f8;
-    --mw-c1-stroke: #e46293;
-    --mw-c2-fill: #f4fdfa;
-    --mw-c2-stroke: #1aa674;
-    --mw-c3-fill: #fffbf2;
-    --mw-c3-stroke: #c48500;
-    --mw-c4-fill: #fef6f3;
-    --mw-c4-stroke: #eb6834;
+    /* Colors come from the theme tokens (@data-navigator/theme tokens.css), which also
+       handle dark mode and more contrast. index.html links the same file. */
+    --mw-text: var(--dn-chart-text);
+    --mw-muted: var(--dn-chart-muted);
+    --mw-grid: var(--dn-chart-grid);
+    --mw-surface: var(--dn-bg);
+    --mw-soft: var(--dn-surface);
+    --mw-divider: var(--dn-border);
+    --mw-focus: var(--dn-focus);
+    --mw-c0-fill: var(--dn-chart-0-fill);
+    --mw-c0-stroke: var(--dn-chart-0-stroke);
+    --mw-c1-fill: var(--dn-chart-1-fill);
+    --mw-c1-stroke: var(--dn-chart-1-stroke);
+    --mw-c2-fill: var(--dn-chart-2-fill);
+    --mw-c2-stroke: var(--dn-chart-2-stroke);
+    --mw-c3-fill: var(--dn-chart-3-fill);
+    --mw-c3-stroke: var(--dn-chart-3-stroke);
+    --mw-c4-fill: var(--dn-chart-4-fill);
+    --mw-c4-stroke: var(--dn-chart-4-stroke);
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin: 1.5rem 0 2rem;
     padding: 1rem;
     border: 1px solid var(--mw-divider);
-    border-radius: 8px;
+    border-radius: var(--dn-radius);
     background: var(--mw-soft);
     color: var(--mw-text);
-}
-
-.dark .many-ways {
-    --mw-text: #f0efec;
-    --mw-muted: #c3c2b7;
-    --mw-grid: #2e2e2c;
-    --mw-c0-fill: #134c90;
-    --mw-c0-stroke: #5c9cea;
-    --mw-c1-fill: #832044;
-    --mw-c1-stroke: #dc7097;
-    --mw-c2-fill: #116a4b;
-    --mw-c2-stroke: #1fc78d;
-    --mw-c3-fill: #a36c00;
-    --mw-c3-stroke: #ffcd6b;
-    --mw-c4-fill: #8b3918;
-    --mw-c4-stroke: #e48a66;
 }
 
 .mw-ways {
@@ -182,11 +168,17 @@
 
 .many-ways .dn-node.is-current .dn-node-path {
     stroke: var(--mw-focus);
-    stroke-width: 3px;
+    stroke-width: var(--dn-focus-width);
 }
 
 .many-ways .dn-node.is-current .dn-node-svg {
-    filter: drop-shadow(0 0 1px var(--mw-surface)) drop-shadow(0 0 1px var(--mw-surface));
+    filter: drop-shadow(0 0 1px var(--dn-focus-halo)) drop-shadow(0 0 1px var(--dn-focus-halo));
+}
+
+@media (forced-colors: active) {
+    .many-ways .dn-node.is-current .dn-node-path {
+        stroke: Highlight;
+    }
 }
 
 .many-ways .dn-node-text {

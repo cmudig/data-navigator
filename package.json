@@ -3,6 +3,7 @@
     "workspaces": [
         "packages/data-navigator",
         "packages/inspector",
+        "packages/theme",
         "packages/skeleton",
         "packages/bokeh-wrapper",
         "docs"
@@ -22,6 +23,7 @@
         "bokeh-wrapper:dev": "yarn workspace @data-navigator/bokeh-wrapper dev",
         "skeleton:dev": "yarn workspace @data-navigator/skeleton dev",
         "skeleton:build": "yarn workspace @data-navigator/skeleton build",
+        "theme:check": "yarn workspace @data-navigator/theme contrast",
         "bokeh-wrapper:build:docs": "yarn workspace @data-navigator/bokeh-wrapper build:docs",
         "prepare": "husky"
     },
