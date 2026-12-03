@@ -6,6 +6,7 @@
     "description": "Shared styling for the Data Navigator docs sites and skeleton app.",
     "exports": {
         "./tokens.css": "./tokens.css",
+        "./libraries.css": "./libraries.css",
         "./vitepress": "./vitepress/index.ts"
     },
     "scripts": {

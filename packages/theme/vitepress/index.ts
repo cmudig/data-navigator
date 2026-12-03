@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme-without-fonts';
 import '../tokens.css';
 // Relative path: the docs configs alias '@data-navigator/inspector' to its JS entry.
 import '../../inspector/style.css';
+import '../libraries.css';
 import './style.css';
 import Layout from './Layout.vue';
 

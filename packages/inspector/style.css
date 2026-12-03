@@ -11,9 +11,8 @@
 .dn-inspector-tooltip {
     position: absolute;
     padding: 10px;
-    background-color: var(--dn-bg, white);
-    color: var(--dn-text, inherit);
-    border: 1px solid var(--dn-control, black);
+    background-color: white;
+    border: 1px solid black;
     width: 200px;
     top: 0;
     left: 0;
@@ -22,10 +21,8 @@
     z-index: 10;
 }
 
-/* The stroke attribute set in JS is the default; CSS lets a theme recolor it. */
 .dn-inspector-focus-indicator {
     pointer-events: none;
-    stroke: var(--dn-focus, #000);
 }
 
 .dn-inspector-node {
@@ -39,7 +36,7 @@
 }
 
 .dn-inspector-node:focus {
-    outline: var(--dn-focus-width, 2px) solid var(--dn-focus, #1e3369);
+    outline: 2px solid #1e3369;
 }
 
 /* Dynamic edges drawn on-demand for virtual/excluded edges */
@@ -56,14 +53,12 @@
  */
 
 .dn-inspector-menu {
-    min-width: min(31.25rem, 100%);
+    min-width: 500px;
     max-height: 450px;
     overflow-y: auto;
-    border: 1px solid var(--dn-border, #ccc);
-    background: var(--dn-bg, transparent);
-    color: var(--dn-text, inherit);
-    font-size: 0.75rem;
-    font-family: var(--dn-font-mono, monospace);
+    border: 1px solid #ccc;
+    font-size: 12px;
+    font-family: monospace;
     line-height: 1.3;
     padding: 2px;
     margin-top: 4px;
@@ -93,7 +88,7 @@
 }
 
 .dn-inspector-menu summary:focus {
-    outline: var(--dn-focus-width, 2px) solid var(--dn-focus, #1e3369);
+    outline: 2px solid #1e3369;
     outline-offset: 0;
 }
 
@@ -117,7 +112,7 @@
     width: 24px;
     min-width: 24px;
     height: 24px;
-    font-size: 0.625rem;
+    font-size: 10px;
     flex-shrink: 0;
 }
 
@@ -128,7 +123,7 @@
 /* Top-level section summaries */
 .dn-inspector-menu .dn-menu-summary-top {
     font-weight: bold;
-    font-size: 0.75rem;
+    font-size: 12px;
 }
 
 /* Nested indentation: each details level indents its contents */
@@ -153,7 +148,7 @@
 }
 
 .dn-inspector-menu .dn-menu-item:hover {
-    background: var(--dn-surface, #f0f0f0);
+    background: #f0f0f0;
 }
 
 .dn-inspector-menu .dn-menu-item input[type='checkbox'] {
@@ -171,31 +166,31 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    font-size: 0.6875rem;
+    font-size: 11px;
 }
 
 .dn-inspector-menu .dn-menu-log-btn {
-    font-size: 0.625rem;
-    font-family: var(--dn-font-mono, monospace);
+    font-size: 10px;
+    font-family: monospace;
     padding: 0 4px;
-    line-height: 1.6;
+    line-height: 16px;
     min-width: auto;
     min-height: auto;
     cursor: pointer;
-    border: 1px solid var(--dn-control, #bbb);
-    background: var(--dn-surface, #f5f5f5);
+    border: 1px solid #bbb;
+    background: #f5f5f5;
     border-radius: 2px;
     flex-shrink: 0;
-    color: var(--dn-text-muted, #555);
+    color: #555;
 }
 
 .dn-inspector-menu .dn-menu-log-btn:hover {
-    background: var(--dn-accent-soft, #e0e0e0);
-    color: var(--dn-text, #222);
+    background: #e0e0e0;
+    color: #222;
 }
 
 .dn-inspector-menu .dn-menu-log-btn:focus {
-    outline: var(--dn-focus-width, 2px) solid var(--dn-focus, #1e3369);
+    outline: 2px solid #1e3369;
     outline-offset: 0;
 }
 
@@ -208,14 +203,14 @@
 
 .dn-inspector-menu .dn-menu-info {
     padding: 0 2px 0 30px;
-    font-size: 0.6875rem;
+    font-size: 11px;
     min-height: 18px;
     display: flex;
     align-items: center;
 }
 
 .dn-inspector-menu .dn-menu-empty {
-    color: var(--dn-text-muted, #999);
+    color: #999;
     font-style: italic;
 }
 
@@ -224,11 +219,11 @@
 .dn-inspector-menu .dn-menu-pre {
     max-height: 150px;
     overflow: auto;
-    font-size: 0.625rem;
+    font-size: 10px;
     margin: 2px 0 2px 30px;
     padding: 3px;
-    background: var(--dn-surface, #fafafa);
-    border: 1px solid var(--dn-border, #eee);
+    background: #fafafa;
+    border: 1px solid #eee;
     white-space: pre-wrap;
     word-break: break-word;
     line-height: 1.25;
@@ -243,21 +238,21 @@
 
 .dn-inspector-menu .dn-menu-console-list:empty::after {
     content: '(empty)';
-    color: var(--dn-text-muted, #999);
+    color: #999;
     padding: 2px 30px;
     display: block;
     font-style: italic;
-    font-size: 0.6875rem;
+    font-size: 11px;
 }
 
 .dn-inspector-menu .dn-menu-console-entry {
-    border-bottom: 1px solid var(--dn-border, #f0f0f0);
+    border-bottom: 1px solid #f0f0f0;
 }
 
 /* ---- Inline expandable arrays ---- */
 
 .dn-inspector-menu .dn-menu-inline-array {
-    font-size: 0.6875rem;
+    font-size: 11px;
     padding: 0 2px;
     min-height: 18px;
     display: flex;
@@ -266,41 +261,34 @@
 }
 
 .dn-inspector-menu .dn-menu-array-toggle {
-    color: var(--dn-text-muted, #666);
+    color: #666;
     cursor: pointer;
     flex-shrink: 0;
 }
 
 .dn-inspector-menu .dn-menu-array-collapsed {
-    color: var(--dn-link, #08c);
+    color: #08c;
     cursor: pointer;
     text-decoration: underline;
     text-decoration-style: dotted;
 }
 
 .dn-inspector-menu .dn-menu-array-collapsed:hover {
-    color: var(--dn-link, #005fa3);
+    color: #005fa3;
 }
 
 .dn-inspector-menu .dn-menu-array-expanded {
-    color: var(--dn-text, #333);
+    color: #333;
 }
 
 .dn-inspector-menu .dn-menu-array-chip {
-    color: var(--dn-link, #08c);
+    color: #08c;
     cursor: default;
     padding: 0 1px;
     border-radius: 2px;
 }
 
 .dn-inspector-menu .dn-menu-array-chip:hover {
-    background: var(--dn-accent-soft, #e8f4fd);
-    color: var(--dn-link, #005fa3);
-}
-
-/* Forced colors: keep the graph's position indicator in the system highlight color. */
-@media (forced-colors: active) {
-    .dn-inspector-focus-indicator {
-        stroke: Highlight;
-    }
+    background: #e8f4fd;
+    color: #005fa3;
 }

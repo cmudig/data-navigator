@@ -813,7 +813,7 @@
         max-height: 160px;
     }
 
-    /* Text chat borders come from text-chat.css, which reads the theme tokens. */
+    /* Text chat borders come from the theme's libraries.css. */
     :global(#dn-test-chat .dn-text-chat-form button) {
         border-left-color: var(--dn-control);
     }

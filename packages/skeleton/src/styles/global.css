@@ -4,6 +4,7 @@
  */
 @import '@data-navigator/theme/tokens.css';
 @import '@data-navigator/inspector/style.css';
+@import '@data-navigator/theme/libraries.css';
 
 :root {
     --dn-panel-width: 20rem;
