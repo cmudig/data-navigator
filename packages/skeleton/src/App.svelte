@@ -485,7 +485,8 @@
         min-height: 0;
     }
 
-    :global(.workspace > aside:not(.workspace-panel)) {
+    /* Zero specificity, so a step's own panel (e.g. Testing's scrolling inspector) can override it. */
+    :global(:where(.workspace > aside:not(.workspace-panel))) {
         overflow: hidden;
     }
 </style>

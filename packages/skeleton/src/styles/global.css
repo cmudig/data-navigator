@@ -26,10 +26,12 @@ body {
     line-height: 1.5;
 }
 
+/* Fills the body. When the body is locked to the viewport (App.svelte), this keeps the
+   workspace at the viewport height so its panels scroll instead of growing the page. */
 #app {
     display: flex;
     flex-direction: column;
-    flex: 1 0 auto;
+    flex: 1;
     min-height: 0;
 }
 
