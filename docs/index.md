@@ -17,7 +17,6 @@ const charts = [{ id: 'bar', label: 'Vertical bar', load: () => import('./patter
 
 <p class="dn-lead">A JavaScript library for keyboard, screen reader, and multi-modal navigation of data structures and visualizations.</p>
 
-<div class="dn-columns">
 <div>
 
 Data Navigator renders a semantic, navigable structure on top of any graphic. People can move through it with a keyboard, a screen reader, touch, voice, text, or any input you connect, and you decide how the structure is shaped.
@@ -34,16 +33,10 @@ npm install data-navigator
 
 </div>
 </div>
-<figure class="dn-figure">
-
-![Data Navigator provides visualization toolkits with rich, accessible navigation structures, robust input handling, and flexible, semantic rendering.](/data_navigator.png)
-
-</figure>
-</div>
 
 ## Try it
 
-Press **Enter navigation area** under the chart, or type `enter` in the text chat. Arrow keys move between bars, and the inspector shows where you are in the structure.
+Press **Enter navigation area** under the chart, or type `enter` in the text chat. Arrow keys move between bars, and the inspector shows where you are in the structure. We also have a far more [robust demo](https://dig.cmu.edu/data-navigator/demo) and [examples](https://dig.cmu.edu/data-navigator/examples/) that you can explore, too.
 
 <PatternDemo id="home" :charts="charts" />
 
